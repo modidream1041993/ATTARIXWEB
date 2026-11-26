@@ -150,8 +150,11 @@ test('#1 /privacy: honest about the Pixel, Cloudflare analytics, WhatsApp, what 
 
 test('#2 /terms with the owner\'s decisions, and /refund goes to its refund section', () => {
   const h = built('terms.html');
-  for (const s of ['آخر تحديث: 26 نوفمبر 2026', 'بإنستاباي أو فودافون كاش', 'الاشتراك الشهري:</b> مافيهوش استرجاع', 'استرجاع كامل للمبلغ لو طلبته خلال 7 أيام من الدفع',
-    'ببلاش مرة في السنة', 'ونهائية: مافيش عليها ضريبة ولا مصاريف زيادة', 'id="refund"', 'بياناتك مابتتمسحش', 'تقدر تلغي التجديد في أي وقت']) assert.ok(h.includes(s), s);
+  for (const s of ['آخر تحديث: 26 نوفمبر 2026', 'بإنستاباي أو فودافون كاش', 'ببلاش مرة في السنة', 'ونهائية: مافيش عليها ضريبة ولا مصاريف زيادة',
+    'id="refund"', 'بياناتك مابتتمسحش', 'تقدر تلغي التجديد في أي وقت، والاشتراك بيكمّل لحد آخر المدة اللي دفعتها',
+    '<b>مافيش استرجاع بعد الدفع</b>، في الاشتراك الشهري والسنوي، لأن قبل الاشتراك 30 يوم تجربة مجانية كاملة', 'طلب الإلغاء على الواتساب']) assert.ok(h.includes(s), s);
+  // An issued activation code cannot be revoked, so no refund is promised (owner, 2026-11-26).
+  assert.doesNotMatch(h, /استرجاع كامل|خلال 7 أيام من الدفع|الإلغاء أو الاسترجاع/);
   const offer = JSON.parse(read('content/site.json')).plans.offer;
   assert.ok(h.includes(`<li>${offer}.</li>`), 'the launch offer is site.json\'s, not retyped');
   assert.doesNotMatch(h, /\d[\d,]* ج/, 'no price typed into the terms: they point to the prices');
@@ -167,4 +170,26 @@ test('#1 #2 both pages are in the sitemap and in the footer of every page', () =
     assert.ok(foot.includes('href="/privacy"') && foot.includes('href="/terms"'), `${f}: footer`);
   }
   assert.ok(read('scripts/build-whats-new.mjs').includes('href="/privacy"'), 'the «ما الجديد» generator');
+});
+
+// ---------- the floating WhatsApp button (owner, 2026-11-26) ----------
+// Measured at 390 px on every page that carries it: at the end of the page no text lies under it, because the
+// footer's bottom padding is taller than the button plus its offset. This pins that clearance so a later style
+// change cannot let the last lines slide under the button.
+test('the floating WhatsApp button never sits over the last lines: the footer clears it on every page that has it', () => {
+  const css = lf(read('site.css'));
+  const wa = /\n\.wa\{([^}]*)\}/.exec(css)[1];
+  const px = (re, s) => Number((re.exec(s) || [])[1]);
+  const size = px(/height:(\d+)px/, wa);
+  const offset = px(/bottom:(\d+)px/, wa);
+  const footer = /\nfooter\{([^}]*)\}/.exec(css)[1];
+  const pad = px(/padding:\d+px 0 (\d+)px/, footer);
+  assert.ok(size > 0 && offset > 0 && pad > 0, 'read the three numbers');
+  assert.ok(pad >= size + offset + 8, `footer bottom padding ${pad}px must clear the button (${size}px + ${offset}px + 8px)`);
+  for (const f of htmlFiles(out)) {
+    const h = built(f);
+    if (!h.includes('id="floatWa"')) continue;
+    assert.ok(h.includes('<footer>'), `${f}: a page with the button has the shared footer`);
+    assert.doesNotMatch(h.split('<footer>')[1].split('</footer>')[0], /style="[^"]*padding-bottom/, `${f}: no footer override`);
+  }
 });
