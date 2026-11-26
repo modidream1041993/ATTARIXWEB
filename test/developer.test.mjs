@@ -1,5 +1,6 @@
-// The developer credit (owner, 2026-10-21; repointed 2026-11-17): every page's footer links «Mad Genius» to the
-// developer's own page, /mad-genius (mad-genius.html), and /developer is a TEMPORARY redirect (307) to it — the app
+// The developer credit (owner, 2026-10-21; repointed 2026-11-17; page renamed 2026-11-26): every page's footer links
+// «Mad Genius» to the developer's own page, /madgenius (madgenius.html). /developer is a TEMPORARY redirect (307) to
+// /mad-genius, which is now 301 to /madgenius (the rename only ADDED that 301 to _redirects) — the app
 // (2.9.3) opens the old vercel.app /developer, which forwards (301) to attarix.net/developer, so the target can move
 // again later without a new app release. Nothing links to madgenius1.com. The rule lives in _redirects (Cloudflare).
 import { test } from 'node:test';
@@ -25,10 +26,10 @@ test('the installer links and /guide survive the move to Cloudflare', () => {
   assert.match(s, /^\/Attarix_2\.3\.0_x64-setup\.exe\s+https:\/\/github\.com\/modidream1041993\/ATTARIXWEB\/releases\/download\/\S+\s+302$/m);
 });
 
-test('every page credits the developer and links to /mad-genius, never to madgenius1.com', () => {
+test('every page credits the developer and links to /madgenius, never to madgenius1.com', () => {
   for (const f of PAGES) {
     const s = read(f);
-    assert.match(s, /تطوير <a href="\/mad-genius" dir="ltr">Mad Genius<\/a>/, f);
+    assert.match(s, /تطوير <a href="\/madgenius" dir="ltr">Mad Genius<\/a>/, f);
     assert.doesNotMatch(s, /madgenius1/, f);
   }
 });

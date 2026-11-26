@@ -16,3 +16,5 @@
 
 # the developer's page (mad-genius.html, served at /mad-genius): the trailing-slash form goes to it
 /mad-genius/  /mad-genius  301
+/mad-genius  /madgenius  301
+/mad-genius.html  /madgenius  301

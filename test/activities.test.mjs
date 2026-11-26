@@ -160,8 +160,13 @@ test('the update file and the Vercel setup are untouched, and the build ships la
   assert.ok(readFileSync(join(ROOT, 'latest-update.json')).equals(readFileSync(join(out, 'latest-update.json'))));
 });
 
-test('_redirects is untouched by the activity pages', () => {
-  assert.equal(lf(read('_redirects')), lf(git(['show', `${BASE}:_redirects`])));
+test('_redirects: the ONE change on this branch is the 301 from the old developer-page address to /madgenius', () => {
+  const before = lf(git(['show', `${BASE}:_redirects`])).split('\n');
+  const after = lf(read('_redirects')).split('\n');
+  const ADDED = ['/mad-genius  /madgenius  301', '/mad-genius.html  /madgenius  301'];
+  const at = before.indexOf('/mad-genius/  /mad-genius  301') + 1;
+  assert.ok(at > 0, 'the old trailing-slash rule is still there');
+  assert.deepEqual(after, [...before.slice(0, at), ...ADDED, ...before.slice(at)], 'every old line kept, in order, and only these two added');
 });
 
 // utm.js, its pure part, run as the browser would load it but with a CommonJS `module` to read the functions.

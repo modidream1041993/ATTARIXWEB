@@ -57,7 +57,7 @@ export function jsonLdFor(site, { url, name, description, faq = null }) {
     operatingSystem: 'Windows',
     applicationCategory: 'BusinessApplication',
     inLanguage: 'ar',
-    author: { '@type': 'Organization', name: 'Mad Genius', url: `${SITE_URL}/mad-genius` },
+    author: { '@type': 'Organization', name: 'Mad Genius', url: `${SITE_URL}/madgenius` },
     offers: offerOf(site),
   };
   const blocks = [ld(app)];
