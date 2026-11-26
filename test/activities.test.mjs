@@ -160,13 +160,15 @@ test('the update file and the Vercel setup are untouched, and the build ships la
   assert.ok(readFileSync(join(ROOT, 'latest-update.json')).equals(readFileSync(join(out, 'latest-update.json'))));
 });
 
-test('_redirects: the ONE change on this branch is the 301 from the old developer-page address to /madgenius', () => {
+test('_redirects: the only changes on this branch move the developer page to /madgenius, one hop from every old address', () => {
   const before = lf(git(['show', `${BASE}:_redirects`])).split('\n');
   const after = lf(read('_redirects')).split('\n');
+  const RETARGETED = { '/developer  /mad-genius  307': '/developer  /madgenius  307', '/mad-genius/  /mad-genius  301': '/mad-genius/  /madgenius  301' };
   const ADDED = ['/mad-genius  /madgenius  301', '/mad-genius.html  /madgenius  301'];
   const at = before.indexOf('/mad-genius/  /mad-genius  301') + 1;
-  assert.ok(at > 0, 'the old trailing-slash rule is still there');
-  assert.deepEqual(after, [...before.slice(0, at), ...ADDED, ...before.slice(at)], 'every old line kept, in order, and only these two added');
+  assert.ok(at > 0, 'the trailing-slash rule was there');
+  const expected = [...before.slice(0, at), ...ADDED, ...before.slice(at)].map((l) => RETARGETED[l] ?? l);
+  assert.deepEqual(after, expected, 'every other line kept, in order');
 });
 
 // utm.js, its pure part, run as the browser would load it but with a CommonJS `module` to read the functions.

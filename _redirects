@@ -12,9 +12,9 @@
 /Attarix_2.3.0_x64-setup.exe  https://github.com/modidream1041993/ATTARIXWEB/releases/download/v3.2.1/Attarix_3.2.1_x64-setup.exe  302
 
 # the app (2.9.3+) opens /developer - TEMPORARY to the developer's page (307, so it can move again later)
-/developer  /mad-genius  307
+/developer  /madgenius  307
 
 # the developer's page (mad-genius.html, served at /mad-genius): the trailing-slash form goes to it
-/mad-genius/  /mad-genius  301
+/mad-genius/  /madgenius  301
 /mad-genius  /madgenius  301
 /mad-genius.html  /madgenius  301

@@ -31,11 +31,12 @@ test('its header is the CSS logo, not an image', () => {
   assert.doesNotMatch(header, /<img[^>]*alt="Mad Genius"/);
 });
 
-test('/mad-genius and /mad-genius.html are 301 to /madgenius; /mad-genius/ still reaches it; the sitemap has the new URL', () => {
+test('/mad-genius, /mad-genius.html and /mad-genius/ are 301 straight to /madgenius (one hop); the sitemap has the new URL', () => {
   const r = read('_redirects').toString('utf8');
   assert.match(r, /^\/mad-genius\s+\/madgenius\s+301\r?$/m);
   assert.match(r, /^\/mad-genius\.html\s+\/madgenius\s+301\r?$/m);
-  assert.match(r, /^\/mad-genius\/\s+\/mad-genius\s+301\r?$/m); // untouched: it now takes two permanent hops
+  assert.match(r, /^\/mad-genius\/\s+\/madgenius\s+301\r?$/m);
+  assert.doesNotMatch(r, /\s\/mad-genius\s+\d{3}\r?$/m, 'nothing redirects TO the old address any more');
   const sm = read('sitemap.xml').toString('utf8');
   assert.match(sm, /<loc>https:\/\/attarix\.net\/madgenius<\/loc>\s*<lastmod>2026-11-17T00:00:00\+00:00<\/lastmod>/);
   assert.doesNotMatch(sm, /attarix\.net\/mad-genius</);

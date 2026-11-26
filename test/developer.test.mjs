@@ -1,6 +1,6 @@
 // The developer credit (owner, 2026-10-21; repointed 2026-11-17; page renamed 2026-11-26): every page's footer links
 // «Mad Genius» to the developer's own page, /madgenius (madgenius.html). /developer is a TEMPORARY redirect (307) to
-// /mad-genius, which is now 301 to /madgenius (the rename only ADDED that 301 to _redirects) — the app
+// /madgenius directly (one hop, owner 2026-11-26; the old /mad-genius addresses are 301 to it) — the app
 // (2.9.3) opens the old vercel.app /developer, which forwards (301) to attarix.net/developer, so the target can move
 // again later without a new app release. Nothing links to madgenius1.com. The rule lives in _redirects (Cloudflare).
 import { test } from 'node:test';
@@ -14,7 +14,7 @@ test('/developer is a temporary redirect to the developer\'s page', () => {
   const rules = read('_redirects').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
   const r = rules.filter((x) => x[0] === '/developer');
   assert.equal(r.length, 1);
-  assert.equal(r[0][1], '/mad-genius');
+  assert.equal(r[0][1], '/madgenius'); // straight to the page, one hop (owner, 2026-11-26)
   // 307, never 301/308 — browsers would cache a permanent one, and it could never move again.
   assert.equal(r[0][2], '307');
 });
