@@ -1,5 +1,14 @@
 # Cloudflare headers for attarix.net (Workers static assets). Ported 1:1 from vercel.json "headers" (2026-11-16).
 
+# Every public page (2026-11-26, owner): no MIME sniffing, the origin only to other sites, HTTPS for a year.
+# HSTS without includeSubDomains or preload, on purpose. No CSP yet (the Pixel, fonts and the translator would need it).
+# FIRST in the file: /admin below also sets Referrer-Policy, and a header two rules set is joined in file order — the
+# last value (/admin's no-referrer) is the one a browser uses, so /admin stays exactly as strict as it was.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+
 /admin
   X-Robots-Tag: noindex, nofollow
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'

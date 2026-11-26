@@ -94,6 +94,11 @@
     if (p.page) { location.replace(p.page); return; }
 
     document.title = p.name + ' — ATTARIX';
+    /* الصفحة نفسها بتقول عنوانها الحقيقي (الـ canonical الثابت في product.html احتياطي بيشاور على /products). */
+    var own = 'https://attarix.net/product?id=' + encodeURIComponent(p.id);
+    var canon = document.querySelector('link[rel="canonical"]'); if (canon) canon.setAttribute('href', own);
+    var ogUrl = document.querySelector('meta[property="og:url"]'); if (ogUrl) ogUrl.setAttribute('content', own);
+    var ogTitle = document.querySelector('meta[property="og:title"]'); if (ogTitle) ogTitle.setAttribute('content', document.title);
     var section = (window.SECTIONS || []).find(function (s) { return s.id === p.section; });
     var orderMsg = "السلام عليكم " + C.owner + " 👋\nعايز أطلب / أستفسر عن: «" + p.name + "»"
       + (p.price ? "\nالسعر المكتوب: " + p.price : "");

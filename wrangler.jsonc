@@ -2,6 +2,7 @@
 // Workers Builds runs `node site-build/build.mjs` (→ dist/) and then `npx wrangler deploy` on every push to main.
 // Clean URLs: html_handling "auto-trailing-slash" serves /download from download.html and sends /download.html → /download.
 // Redirects and headers live in _redirects and _headers (copied into dist/ by the build). No secrets here, ever.
+// A path with no page gets 404.html with status 404 (not_found_handling "404-page", 2026-11-26).
 // worker/index.js runs ONLY for /videos/* (run_worker_first) to answer Range requests with 206 — Safari needs it to
 // play video. Everything else never touches the script.
 {
@@ -13,7 +14,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/videos/*"]
   },
   "routes": [

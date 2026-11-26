@@ -49,7 +49,10 @@
     navigator.language || (navigator.languages && navigator.languages[0])
   );
   var savedLang = getSavedLang();
-  var targetLang = savedLang || browserLang;
+  // No automatic translation (owner, 2026-11-26): visitors whose browser is English (many phones in Egypt) were
+  // shown the whole site machine-translated. Only a language the visitor CHOSE with the button is applied;
+  // the button itself still appears for every non-Arabic browser.
+  var targetLang = savedLang;
   var shouldTranslate = !!targetLang && targetLang !== PAGE_LANG;
 
   if (shouldTranslate) {

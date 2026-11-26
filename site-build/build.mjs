@@ -18,13 +18,14 @@ import { fileURLToPath } from 'node:url';
 import { render } from './lib/template.mjs';
 import { assertValidContent } from './lib/schema.mjs';
 import { renderActivities, writeActivities } from './activities.mjs';
+import { lastCommitDate, withLastmods } from './sitemap.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Files rendered from content. Everything else is copied unchanged.
 export const TEMPLATES = [
   'index.html', 'download.html', 'about.html', 'products.html', 'product.html', 'whats-new.html',
-  'ATTARIX-GUIDE.html', 'site.js',
+  'ATTARIX-GUIDE.html', 'site.js', '404.html', 'privacy.html', 'terms.html',
 ];
 
 // Top-level names that are not part of the public site.
@@ -125,7 +126,14 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
   const activities = renderActivities({ root, view: buildView(c), site: c });
   for (const a of activities) if (files.includes(a.path)) throw new Error(`${a.path}: a source file would be overwritten by an activity page`);
   writeActivities(outDir, activities);
-  return { outDir, files, activities: activities.map((a) => a.path) };
+  // sitemap.xml: the URL list as kept in the repo, each <lastmod> from git (site-build/sitemap.mjs).
+  const generated = [];
+  if (files.includes('sitemap.xml')) {
+    const sm = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+    writeFileSync(join(outDir, 'sitemap.xml'), withLastmods(sm, TEMPLATES, (f) => lastCommitDate(root, f)));
+    generated.push('sitemap.xml');
+  }
+  return { outDir, files, activities: activities.map((a) => a.path), generated };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

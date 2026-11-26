@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الصفحة مش موجودة — ATTARIX</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/{{brand.square32}}" type="image/png" sizes="32x32" />
+<link rel="icon" href="/{{brand.square64}}" type="image/png" sizes="64x64" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  /* صفحة 404 بس — الباقي من site.css. Cloudflare بيعرضها لأي رابط مالوش صفحة (wrangler.jsonc: not_found_handling). */
+  .nf{max-width:640px;margin:0 auto;padding:56px 20px 40px;text-align:center}
+  .nf .code{font-size:clamp(64px,18vw,110px);font-weight:900;line-height:1;color:var(--link);opacity:.18}
+  .nf h1{font-size:clamp(26px,6vw,38px);font-weight:900;line-height:1.35;margin-top:6px}
+  .nf p{color:var(--muted);margin-top:10px;font-size:1.05rem}
+  .nf .go{display:flex;flex-direction:column;gap:12px;margin:26px auto 0;max-width:360px}
+  .nf .go .btn{width:100%}
+</style>
+<script src="/pixel.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><img class="mark" src="/{{brand.markH108}}" alt="" width="42" height="36"><picture><source srcset="/{{brand.wordmarkLight}}" media="(prefers-color-scheme: dark)"><img class="word" src="/{{brand.wordmarkBlue}}" alt="ATTARIX" width="109" height="17"></picture></a>
+    <nav class="nav-links" aria-label="القائمة">
+      <a href="/#pains">المزايا</a>
+      <a href="/activities">الأنشطة</a>
+      <a href="/#plans">الأسعار</a>
+      <a href="/download">تحميل</a>
+      <a href="/whats-new">ما الجديد</a>
+    </nav>
+    <a class="btn btn-cta btn-sm" href="/download" data-fb-event="Lead">{{buttons.headerDownload}}</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="nf">
+    <div class="code" aria-hidden="true">404</div>
+    <h1>الصفحة دي مش موجودة</h1>
+    <p>يمكن الرابط اتكتب غلط، أو الصفحة اتنقلت.</p>
+    <div class="go">
+      <a class="btn btn-cta" href="/">الرئيسية</a>
+      <a class="btn btn-ghost" href="/download" data-fb-event="Lead">حمّل البرنامج</a>
+      <a class="btn btn-ghost btn-wa" data-wa-msg="{{contact.waMessage}}">كلّمنا واتساب</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">الرئيسية</a> · <a href="/activities">الأنشطة</a> · <a href="/download">تحميل البرنامج</a> · <a href="/whats-new">ما الجديد</a> · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a></p>
+    <p style="margin-top:6px">{{contact.ownerName}} — <a data-tel href="tel:{{contact.phoneTel}}">{{contact.phoneDisplay}}</a> · {{footer.copyright}}</p>
+    <p class="credit" style="margin-top:6px">تطوير <a href="/madgenius" dir="ltr">Mad Genius</a></p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script src="/translate.js" defer></script>
+</body>
+</html>

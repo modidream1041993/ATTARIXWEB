@@ -26,7 +26,10 @@ const atTemplateRef = (path) => (TEMPLATE_REF === 'WORKTREE' ? readFileSync(join
 
 test('migration: every templated page renders to exactly the page it replaced', { skip: !gitAvailable(BASE_REF) && 'git history not available' }, () => {
   const content = JSON.parse(atTemplateRef('content/site.json'));
-  for (const t of TEMPLATES) {
+  // The pages that existed when the templates were introduced; pages templated later (404, privacy, terms) never
+  // had a hand-written version to compare with.
+  const MIGRATED = ['index.html', 'download.html', 'about.html', 'products.html', 'product.html', 'whats-new.html', 'ATTARIX-GUIDE.html', 'site.js'];
+  for (const t of MIGRATED) {
     const expected = lf(git(['show', `${BASE_REF}:${t}`]));
     const got = lf(renderPage(atTemplateRef(t), content, t));
     assert.equal(got, expected, `${t} differs from ${BASE_REF}`);
@@ -42,7 +45,7 @@ function filesUnder(dir) {
 test('the build of the current tree: every page rendered, the rest copied byte for byte, nothing private shipped', () => {
   const outDir = mkdtempSync(join(tmpdir(), 'attarix-site-'));
   try {
-    const { files, activities } = build({ outDir });
+    const { files, activities, generated } = build({ outDir });
     const out = filesUnder(outDir);
     // The activity pages are rendered from content/activities.json (test/activities.test.mjs), not copied.
     assert.deepEqual(out, [...files, ...activities].sort());
@@ -50,7 +53,8 @@ test('the build of the current tree: every page rendered, the rest copied byte f
       const page = readFileSync(join(outDir, t), 'utf8');
       assert.ok(!page.includes('{{'), `${t}: placeholder left`);
     }
-    for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x))) {
+    // sitemap.xml is written with its <lastmod> dates from git (site-build/sitemap.mjs, test/audit.test.mjs).
+    for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x) && !generated.includes(x))) {
       assert.ok(readFileSync(join(outDir, f)).equals(readFileSync(join(ROOT, f))), `${f} was not copied byte for byte`);
     }
     assert.ok(readFileSync(join(outDir, 'latest-update.json')).equals(readFileSync(join(ROOT, 'latest-update.json'))), 'the signed update file is byte-identical');

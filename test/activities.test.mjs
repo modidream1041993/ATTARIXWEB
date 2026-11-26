@@ -160,14 +160,16 @@ test('the update file and the Vercel setup are untouched, and the build ships la
   assert.ok(readFileSync(join(ROOT, 'latest-update.json')).equals(readFileSync(join(out, 'latest-update.json'))));
 });
 
-test('_redirects: the only changes on this branch move the developer page to /madgenius, one hop from every old address', () => {
+test('_redirects: the developer page moved to /madgenius (one hop from every old address) and /refund added — nothing else', () => {
   const before = lf(git(['show', `${BASE}:_redirects`])).split('\n');
   const after = lf(read('_redirects')).split('\n');
   const RETARGETED = { '/developer  /mad-genius  307': '/developer  /madgenius  307', '/mad-genius/  /mad-genius  301': '/mad-genius/  /madgenius  301' };
   const ADDED = ['/mad-genius  /madgenius  301', '/mad-genius.html  /madgenius  301'];
   const at = before.indexOf('/mad-genius/  /mad-genius  301') + 1;
   assert.ok(at > 0, 'the trailing-slash rule was there');
-  const expected = [...before.slice(0, at), ...ADDED, ...before.slice(at)].map((l) => RETARGETED[l] ?? l);
+  // site/audit-fixes (owner, 2026-11-26): /refund is the refund section of /terms.
+  const REFUND = ['', '# the refund terms are a section of /terms', '/refund  /terms#refund  301'];
+  const expected = [...before.slice(0, at), ...ADDED, ...REFUND, ...before.slice(at)].map((l) => RETARGETED[l] ?? l);
   assert.deepEqual(after, expected, 'every other line kept, in order');
 });
 

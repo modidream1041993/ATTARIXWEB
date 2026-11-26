@@ -128,6 +128,9 @@ const html = `<!doctype html>
 <meta property="og:url" content="https://attarix.net/whats-new" />
 <meta property="og:title" content="ما الجديد في ATTARIX" />
 <meta property="og:locale" content="ar_EG" />
+<meta property="og:description" content="كل نسخة جديدة من ATTARIX وأهم اللي اتغيّر فيها، الأحدث الأول." />
+<meta property="og:image" content="https://attarix.net/images/sale-screen.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/{{brand.square32}}" type="image/png" sizes="32x32" />
 <link rel="icon" href="/{{brand.square64}}" type="image/png" sizes="64x64" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,7 +187,7 @@ ${articles}
 <footer>
   <div class="wrap">
     <div class="logo"><img class="mark" src="{{brand.markH108}}" alt="" width="42" height="36"><picture><source srcset="{{brand.wordmarkLight}}" media="(prefers-color-scheme: dark)"><img class="word" src="{{brand.wordmarkBlue}}" alt="ATTARIX" width="109" height="17"></picture></div>
-    <p><a href="index.html">الرئيسية</a> · ${foot} · <a href="whats-new.html">ما الجديد</a> · <a href="products.html">المنتجات</a> · <a href="about.html">عنّا</a> · <a href="ATTARIX-GUIDE.html" target="_blank" rel="noopener">دليل الاستخدام</a></p>
+    <p><a href="index.html">الرئيسية</a> · ${foot} · <a href="whats-new.html">ما الجديد</a> · <a href="products.html">المنتجات</a> · <a href="about.html">عنّا</a> · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a> · <a href="ATTARIX-GUIDE.html" target="_blank" rel="noopener">دليل الاستخدام</a></p>
     <p style="margin-top:6px">{{contact.ownerName}} — <a data-tel href="tel:{{contact.phoneTel}}">{{contact.phoneDisplay}}</a> · {{footer.copyright}}</p>
     <p class="credit" style="margin-top:6px">تطوير <a href="/madgenius" dir="ltr">Mad Genius</a></p>
   </div>
