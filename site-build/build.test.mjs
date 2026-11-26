@@ -42,14 +42,15 @@ function filesUnder(dir) {
 test('the build of the current tree: every page rendered, the rest copied byte for byte, nothing private shipped', () => {
   const outDir = mkdtempSync(join(tmpdir(), 'attarix-site-'));
   try {
-    const { files } = build({ outDir });
+    const { files, activities } = build({ outDir });
     const out = filesUnder(outDir);
-    assert.deepEqual(out, [...files].sort());
+    // The activity pages are rendered from content/activities.json (test/activities.test.mjs), not copied.
+    assert.deepEqual(out, [...files, ...activities].sort());
     for (const t of TEMPLATES) {
       const page = readFileSync(join(outDir, t), 'utf8');
       assert.ok(!page.includes('{{'), `${t}: placeholder left`);
     }
-    for (const f of out.filter((x) => !TEMPLATES.includes(x))) {
+    for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x))) {
       assert.ok(readFileSync(join(outDir, f)).equals(readFileSync(join(ROOT, f))), `${f} was not copied byte for byte`);
     }
     assert.ok(readFileSync(join(outDir, 'latest-update.json')).equals(readFileSync(join(ROOT, 'latest-update.json'))), 'the signed update file is byte-identical');

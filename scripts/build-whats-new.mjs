@@ -107,6 +107,7 @@ const articles = (latest ? `${article(latest)}\n\n` : '') + summaryBlock + chose
 
 const NAV = [
   ['index.html#pains', 'المزايا'],
+  ['/activities', 'الأنشطة'],
   ['index.html#plans', 'الأسعار'],
   ['download.html', 'تحميل'],
   ['index.html#faq', 'أسئلة'],

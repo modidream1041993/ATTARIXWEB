@@ -17,6 +17,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render } from './lib/template.mjs';
 import { assertValidContent } from './lib/schema.mjs';
+import { renderActivities, writeActivities } from './activities.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -120,13 +121,17 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
     if (TEMPLATES.includes(rel)) writeFileSync(dest, renderPage(readFileSync(join(root, rel), 'utf8'), c, rel, { validate: false }));
     else copyFileSync(join(root, rel), dest);
   }
-  return { outDir, files };
+  // The activity pages (/activities and /activities/<slug>): rendered from content/activities.json + site.json.
+  const activities = renderActivities({ root, view: buildView(c), site: c });
+  for (const a of activities) if (files.includes(a.path)) throw new Error(`${a.path}: a source file would be overwritten by an activity page`);
+  writeActivities(outDir, activities);
+  return { outDir, files, activities: activities.map((a) => a.path) };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const { outDir, files } = build();
-    console.log(`site build: ${files.length} files → ${relative(ROOT, outDir)}/ (${TEMPLATES.length} rendered from content/site.json)`);
+    console.log(`site build: ${files.length} files + the activity pages → ${relative(ROOT, outDir)}/ (${TEMPLATES.length} rendered from content/site.json)`);
     if (!existsSync(join(outDir, 'index.html'))) throw new Error('no index.html in the output');
   } catch (e) {
     console.error(`site build FAILED:\n${e.message}`);

@@ -131,6 +131,9 @@
   .biz .t .ic svg{width:26px;height:26px}
   .biz .t b{font-size:1.04rem}
   .biz .t span{color:var(--muted);font-size:.92rem;line-height:1.6}
+  .biz a.t{color:inherit;text-decoration:none}
+  .biz a.t:hover{border-color:var(--link)}
+  .biz .t .go{margin-top:auto;color:var(--link);font-weight:800}
 
   /* شوف ATTARIX شغال */
   .demo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:980px;margin:0 auto}
@@ -264,7 +267,7 @@
     </a>
     <nav class="nav-links" aria-label="القائمة">
       <a href="#pains">ليه محتاجه</a>
-      <a href="#biz">لنشاطك</a>
+      <a href="/activities">لنشاطك</a>
       <a href="#plans">الأسعار</a>
       <a href="#faq">أسئلة</a>
       <a href="whats-new.html">ما الجديد</a>
@@ -410,12 +413,14 @@
 {{/if}}
     </div>
     <div class="biz">
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-basket"/></svg></span><b>بقالة وسوبر ماركت</b><span>البيع بالوزن وملصق الميزان، وتواريخ الصلاحية.</span></div>
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-shirt"/></svg></span><b>ملابس وأحذية</b><span>المقاسات والألوان لكل موديل.</span></div>
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><b>موبايلات وإلكترونيات</b><span>كل جهاز بالسيريال والضمان.</span></div>
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><b>صيدلية وعطارة</b><span>تشغيلات بتاريخ صلاحية، والبيع بالشريط أو العلبة.</span></div>
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><b>قطع غيار</b><span>رقم القطعة والموديلات اللي تركب عليها.</span></div>
-      <div class="t rv"><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><b>كافيه ومطعم</b><span>الطاولات، وتذكرة المطبخ، والأحجام.</span></div>
+      <a class="t rv" href="/activities/grocery"><span class="ic"><svg aria-hidden="true"><use href="#i-basket"/></svg></span><b>بقالة وسوبر ماركت</b><span>البيع بالوزن وملصق الميزان، وتواريخ الصلاحية.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/clothing"><span class="ic"><svg aria-hidden="true"><use href="#i-shirt"/></svg></span><b>ملابس وأحذية</b><span>المقاسات والألوان لكل موديل.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/mobiles"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><b>موبايلات وإلكترونيات</b><span>كل جهاز بالسيريال والضمان.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/pharmacy"><span class="ic"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><b>صيدلية وعطارة</b><span>تشغيلات بتاريخ صلاحية، والبيع بالشريط أو العلبة.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/auto-parts"><span class="ic"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><b>قطع غيار</b><span>رقم القطعة والموديلات اللي تركب عليها.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/restaurant"><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><b>كافيه ومطعم</b><span>الطاولات، وتذكرة المطبخ، والأحجام.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities/wholesale"><span class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><b>تجار الجملة</b><span>سعر الجملة، والآجل بكشف حساب لكل عميل، والشيكات.</span><span class="go">اعرف أكتر ←</span></a>
+      <a class="t rv" href="/activities"><span class="ic"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><b>كل الأنشطة</b><span>اختار نشاطك وشوف البرنامج بيحل مشاكله إزاي.</span><span class="go">افتح ←</span></a>
     </div>
   </div>
 </section>
@@ -620,7 +625,7 @@
 <footer>
   <div class="wrap">
     <div class="logo"><img class="mark" src="{{brand.markH108}}" alt="" width="42" height="36"><picture><source srcset="{{brand.wordmarkLight}}" media="(prefers-color-scheme: dark)"><img class="word" src="{{brand.wordmarkBlue}}" alt="ATTARIX" width="109" height="17"></picture></div>
-    <p><a href="download.html">تحميل البرنامج</a> · <a href="whats-new.html">ما الجديد</a> · <a href="products.html">المنتجات والخدمات</a> · <a href="about.html">عنّا</a> · <a href="ATTARIX-GUIDE.html" target="_blank" rel="noopener">دليل الاستخدام</a></p>
+    <p><a href="download.html">تحميل البرنامج</a> · <a href="/activities">الأنشطة</a> · <a href="whats-new.html">ما الجديد</a> · <a href="products.html">المنتجات والخدمات</a> · <a href="about.html">عنّا</a> · <a href="ATTARIX-GUIDE.html" target="_blank" rel="noopener">دليل الاستخدام</a></p>
     <p style="margin-top:6px">{{contact.ownerName}} — <a data-tel href="tel:{{contact.phoneTel}}">{{contact.phoneDisplay}}</a> · {{footer.copyright}}</p>
     <p class="credit" style="margin-top:6px">تطوير <a href="/mad-genius" dir="ltr">Mad Genius</a></p>
   </div>

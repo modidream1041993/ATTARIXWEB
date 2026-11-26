@@ -37,4 +37,44 @@
        <lastmod>2026-11-17T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
+  <url>
+       <loc>https://attarix.net/activities</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/grocery</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/clothing</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/mobiles</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/pharmacy</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/auto-parts</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/restaurant</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://attarix.net/activities/wholesale</loc>
+       <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
 </urlset>

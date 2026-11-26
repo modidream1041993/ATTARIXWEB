@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{page.title}}</title>
+<link rel="canonical" href="{{page.url}}" />
+<meta name="description" content="{{page.description}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{page.url}}" />
+<meta property="og:title" content="{{page.title}}" />
+<meta property="og:description" content="{{page.description}}" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:image" content="{{page.ogImage}}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/{{brand.square32}}" type="image/png" sizes="32x32" />
+<link rel="icon" href="/{{brand.square64}}" type="image/png" sizes="64x64" />
+<!--@LDJSON-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/activities.css">
+<script src="/pixel.js"></script>
+</head>
+<body>
+<!--@SPRITE-->
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><img class="mark" src="/{{brand.markH108}}" alt="" width="42" height="36"><picture><source srcset="/{{brand.wordmarkLight}}" media="(prefers-color-scheme: dark)"><img class="word" src="/{{brand.wordmarkBlue}}" alt="ATTARIX" width="109" height="17"></picture></a>
+    <nav class="nav-links" aria-label="القائمة">
+      <a href="/#pains">المزايا</a>
+      <a href="/activities" class="active">الأنشطة</a>
+      <a href="/#plans">الأسعار</a>
+      <a href="/download">تحميل</a>
+      <a href="/whats-new">ما الجديد</a>
+    </nav>
+    <a class="btn btn-cta btn-sm" href="/download" data-fb-event="Lead">{{buttons.headerDownload}}</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="act-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/activities">الأنشطة</a> <span aria-hidden="true">‹</span> {{page.name}}</p>
+    <span class="act-ic"><svg aria-hidden="true"><use href="#{{page.icon}}"/></svg></span>
+    <h1>{{page.question}}</h1>
+    <p class="sub">{{page.answer}}</p>
+    <div class="act-cta">
+      <a class="btn btn-cta" href="/download" data-fb-event="Lead"><svg aria-hidden="true"><use href="#i-down"/></svg>حمّل النسخة التجريبية</a>
+      <a class="btn btn-ghost btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>كلمنا واتساب</a>
+    </div>
+    <p class="act-trust">{{#each hero.trust}}<span><svg aria-hidden="true"><use href="#i-check"/></svg>{{.}}</span>{{/each}}</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>إزاي ATTARIX بيخدم شغلك</h2>
+    </div>
+    <div class="act-feats">
+{{#each page.features}}
+      <div class="w rv"><span class="ic"><svg aria-hidden="true"><use href="#{{icon}}"/></svg></span><p><b>{{title}}</b><span>{{text}}</span>{{#if edition}}<em class="ed">في باقة {{edition}} وأعلى</em>{{/if}}</p></div>
+{{/each}}
+    </div>
+  </div>
+</section>
+
+{{#if page.reel}}
+<section id="reel" class="sec-alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>شوفه شغال</h2>
+    </div>
+    <figure class="demo-vid act-reel rv">
+      <video class="lazy-vid" muted loop playsinline preload="none" width="406" height="720" data-poster="{{page.reel.poster}}" data-src="{{page.reel.src}}" aria-label="{{page.reel.label}}"></video>
+      <figcaption>{{page.reel.caption}}</figcaption>
+    </figure>
+  </div>
+</section>
+{{/if}}
+
+<section id="offline"{{#if page.reel}}{{else}} class="sec-alt"{{/if}}>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>{{offline.title}}</h2>
+      <p>{{offline.sub}}</p>
+    </div>
+    <div class="act-feats">
+{{#each offline.points}}
+      <div class="w rv"><span class="ic"><svg aria-hidden="true"><use href="#{{icon}}"/></svg></span><p><span class="plain">{{text}}</span></p></div>
+{{/each}}
+    </div>
+  </div>
+</section>
+
+<section id="plans"{{#if page.reel}} class="sec-alt"{{/if}}>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>{{sections.plans.title}}</h2>
+      <p>{{sections.plans.sub}}</p>
+{{#if plans.offer}}
+      <p style="margin-top:12px"><span class="offer">{{plans.offer}}</span></p>
+{{/if}}
+    </div>
+    <div class="plans">
+{{#each plans.items}}
+      <div class="plan{{#if highlight}} hot{{/if}} rv">
+{{#if tag}}
+        <span class="tag">{{tag}}</span>
+{{/if}}
+        <h3>{{name}}</h3>
+        <p class="for">{{for}}</p>
+        <p class="price">{{#if priceText}}{{priceText}}{{else}}{{#if monthlyWas}}<s>{{monthlyWas}} ج/شهر</s> {{/if}}{{monthly}} ج/شهر{{#if yearly}} <span class="alt">أو {{#if yearlyWas}}<s>{{yearlyWas}}</s> {{/if}}{{yearly}} ج/سنة{{#if yearlyNote}} {{yearlyNote}}{{/if}}</span>{{/if}}{{/if}}</p>
+{{#if btnWhatsapp}}
+        <a class="{{btnClass}}" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{button.text}}</a>
+{{else}}
+        <a class="{{btnClass}}" href="/download"{{#if highlight}} data-fb-event="Lead"{{/if}}>{{button.text}}</a>
+{{/if}}
+      </div>
+{{/each}}
+    </div>
+    <div class="plan rv" id="hr-addon">
+      <h3>{{plans.hrAddon.name}}</h3>
+      <p class="for">{{plans.hrAddon.text}}</p>
+      <p class="price" style="margin-bottom:0">{{#if plans.hrAddon.monthlyWas}}<s>{{plans.hrAddon.monthlyWas}} ج/شهر</s> {{/if}}{{plans.hrAddon.monthly}} ج/شهر{{#if plans.hrAddon.yearly}} <span class="alt">أو {{#if plans.hrAddon.yearlyWas}}<s>{{plans.hrAddon.yearlyWas}}</s> {{/if}}{{plans.hrAddon.yearly}} ج/سنة{{#if plans.hrAddon.note}} {{plans.hrAddon.note}}{{/if}}</span>{{/if}}</p>
+    </div>
+{{#if page.hasMerchant}}
+    <p class="plans-note rv">المزايا اللي مكتوب عليها «في باقة تاجر وأعلى» محتاجة باقة تاجر أو أعلى.</p>
+{{/if}}
+{{#if plans.note}}
+    <p class="plans-note rv">{{plans.note}}</p>
+{{/if}}
+    <p class="plans-note rv"><a href="/#plans">تفاصيل كل باقة في الصفحة الرئيسية</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>{{sections.faq.title}}</h2>
+    </div>
+    <div class="faq">
+{{#each page.faq}}
+      <details class="rv"><summary>{{q}}</summary><p>{{a}}</p></details>
+{{/each}}
+    </div>
+  </div>
+</section>
+
+<section id="start" class="sec-alt">
+  <div class="wrap act-end rv">
+    <h2>{{sections.start.title}}</h2>
+    <p>{{sections.start.sub}}</p>
+    <div class="act-cta">
+      <a class="btn btn-cta" href="/download" data-fb-event="Lead"><svg aria-hidden="true"><use href="#i-down"/></svg>حمّل النسخة التجريبية</a>
+      <a class="btn btn-ghost btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>كلمنا واتساب</a>
+    </div>
+    <p class="act-more">أنشطة تانية:{{#each others}} <a href="/activities/{{slug}}">{{name}}</a>{{/each}}</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="justify-content:center;margin-bottom:10px"><img class="mark" src="/{{brand.markH108}}" alt="" width="42" height="36"><picture><source srcset="/{{brand.wordmarkLight}}" media="(prefers-color-scheme: dark)"><img class="word" src="/{{brand.wordmarkBlue}}" alt="ATTARIX" width="109" height="17"></picture></div>
+    <p><a href="/">الرئيسية</a> · <a href="/activities">الأنشطة</a> · <a href="/download">تحميل البرنامج</a> · <a href="/whats-new">ما الجديد</a> · <a href="/products">المنتجات</a> · <a href="/about">عنّا</a> · <a href="/ATTARIX-GUIDE" target="_blank" rel="noopener">دليل الاستخدام</a></p>
+    <p style="margin-top:6px">{{contact.ownerName}} — <a data-tel href="tel:{{contact.phoneTel}}">{{contact.phoneDisplay}}</a> · {{footer.copyright}}</p>
+    <p class="credit" style="margin-top:6px">ATTARIX — تطوير <a href="/mad-genius" dir="ltr">Mad Genius</a></p>
+  </div>
+</footer>
+
+<a class="wa" id="floatWa" data-wa-msg="{{page.waMsg}}" title="واتساب" aria-label="تواصل واتساب"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="/site.js"></script>
+<script src="/utm.js"></script>
+<script src="/activities.js"></script>
+<script src="/translate.js" defer></script>
+</body>
+</html>
