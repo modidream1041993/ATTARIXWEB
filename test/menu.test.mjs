@@ -102,3 +102,30 @@ test('☰ no longer drops the header links down; menu.js closes on ✕, outside,
   assert.ok(readFileSync(join(ROOT, 'menu.js')).length < 4096 && readFileSync(join(ROOT, 'menu.css')).length < 4096);
   assert.doesNotMatch(js, /import |require\(|https?:\/\//);
 });
+
+test('«الأنشطة» is a collapsible group: the word links to /activities, the arrow alone opens it; open only on an activity page', () => {
+  const acts = JSON.parse(readFileSync(join(ROOT, 'content', 'activities.json'), 'utf8')).pages;
+  const grp = (h) => /<li class="sm-grp( open)?"><div class="sm-row"><a href="\/activities"( aria-current="page")?>الأنشطة<\/a><button type="button" class="sm-tog" aria-expanded="(true|false)" aria-controls="smGrp-activities" aria-label="صفحات الأنشطة"><svg[^>]*aria-hidden="true"[\s\S]*?<\/svg><\/button><\/div><div class="sm-sub" id="smGrp-activities"><ul>([\s\S]*?)<\/ul><\/div><\/li>/.exec(menuOf(h));
+  for (const f of all(out).filter(isMenuPage)) {
+    const m = grp(page(f));
+    assert.ok(m, `${f}: the group markup`);
+    const onActivity = acts.some((p) => urlPathOf(f) === `/activities/${p.slug}`);
+    assert.equal(Boolean(m[1]), onActivity, `${f}: open class`);
+    assert.equal(m[3], String(onActivity), `${f}: aria-expanded`);
+    assert.equal((m[4].match(/<a href="\/activities\/[a-z-]+"/g) || []).length, 9, `${f}: the nine pages inside`);
+  }
+  // on an activity page: open, and its own page marked inside the group
+  const m = grp(page('activities/herbs.html'));
+  assert.ok(m[4].includes('<a href="/activities/herbs" aria-current="page">عطارة</a>'));
+  // the hub itself: closed, «الأنشطة» marked as the current page
+  assert.equal(grp(page('activities.html'))[2], ' aria-current="page"');
+  assert.equal(grp(page('activities.html'))[3], 'false');
+});
+
+test('the group opens and closes in menu.js and menu.css only: aria-expanded kept, closed links out of the tab order, short animation', () => {
+  const js = readFileSync(join(ROOT, 'menu.js'), 'utf8');
+  for (const s of [".sm-tog'", "grp.classList.toggle('open', open)", "tog.setAttribute('aria-expanded', open ? 'true' : 'false')", "getComputedStyle(el).visibility !== 'hidden'"]) assert.ok(js.includes(s), s);
+  const css = readFileSync(join(ROOT, 'menu.css'), 'utf8');
+  for (const s of ['.sm-sub{display:grid;grid-template-rows:0fr;visibility:hidden;', '.sm-grp.open .sm-sub{grid-template-rows:1fr;visibility:visible;', '.sm-grp.open .sm-tog svg{transform:rotate(180deg)}', 'prefers-reduced-motion']) assert.ok(css.includes(s), s);
+  assert.match(css, /transition:grid-template-rows \.2s/);
+});

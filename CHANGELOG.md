@@ -3,6 +3,15 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.1.1 — 2026-12-01 (branch site/menu-activities-group)
+
+### Site menu
+- «الأنشطة» in the ☰ drawer is a collapsible group: closed by default, with an arrow beside it. The arrow alone opens
+  and closes the nine activity pages (a short height animation; none with reduced motion); the word «الأنشطة» still
+  goes to /activities. On an activity page the group arrives open with that page marked.
+- The arrow is a button with aria-expanded and aria-controls (screen-reader label «صفحات الأنشطة»); Enter and Space
+  toggle it; links of a closed group are out of the Tab order and hidden from screen readers.
+
 ## 1.1.0 — 2026-12-01 (branch site/activities-v2)
 
 ### Activity pages (/activities)

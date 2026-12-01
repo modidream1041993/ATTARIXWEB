@@ -28,7 +28,7 @@ export function urlPathOf(rel) {
 export function menuItems(activityPages) {
   return [
     { href: '/', text: 'الرئيسية' },
-    { href: '/activities', text: 'الأنشطة', children: activityPages.map((p) => ({ href: `/activities/${p.slug}`, text: p.name })) },
+    { href: '/activities', text: 'الأنشطة', groupLabel: 'صفحات الأنشطة', children: activityPages.map((p) => ({ href: `/activities/${p.slug}`, text: p.name })) },
     { href: '/#plans', text: 'الأسعار' },
     { href: '/download', text: 'تحميل البرنامج' },
     { href: '/whats-new', text: 'ما الجديد' },
@@ -43,11 +43,21 @@ export function menuItems(activityPages) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The arrow of a collapsible group: a chevron that menu.css turns over when the group is open.
+const CHEVRON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 function li(item, current) {
   const cur = item.href === current ? ' aria-current="page"' : '';
   const text = item.ltr ? `<span dir="ltr">${esc(item.text)}</span>` : esc(item.text);
-  const sub = item.children ? `<ul>${item.children.map((c) => li(c, current)).join('')}</ul>` : '';
-  return `<li${item.divider ? ' class="sm-div"' : ''}><a href="${esc(item.href)}"${cur}>${text}</a>${sub}</li>`;
+  const link = `<a href="${esc(item.href)}"${cur}>${text}</a>`;
+  if (!item.children) return `<li${item.divider ? ' class="sm-div"' : ''}>${link}</li>`;
+  // A collapsible group (owner, 2026-12-01: «الأنشطة»): the word is still a link to the group's page; the arrow
+  // button alone opens and closes the list. Closed by default; open when the current page is one of its children.
+  const open = item.children.some((c) => c.href === current);
+  const id = `smGrp-${item.href.replace(/[^a-z0-9]+/gi, '')}`;
+  return `<li class="sm-grp${open ? ' open' : ''}"><div class="sm-row">${link}`
+    + `<button type="button" class="sm-tog" aria-expanded="${open}" aria-controls="${id}" aria-label="${esc(item.groupLabel)}">${CHEVRON}</button></div>`
+    + `<div class="sm-sub" id="${id}"><ul>${item.children.map((c) => li(c, current)).join('')}</ul></div></li>`;
 }
 
 /** The drawer (closed: `hidden`) and its script, for the page at `current` (a URL path, or null). */

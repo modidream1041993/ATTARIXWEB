@@ -15,8 +15,20 @@
   btn.setAttribute('aria-expanded', 'false');
 
   function focusables() {
-    return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled])'));
+    // the links of a closed group are hidden (visibility), so Tab must not count them
+    return Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled])'))
+      .filter(function (el) { return getComputedStyle(el).visibility !== 'hidden'; });
   }
+
+  // A collapsible group («الأنشطة»): its arrow opens and closes the list; the word beside it stays a link.
+  panel.querySelectorAll('.sm-tog').forEach(function (tog) {
+    tog.addEventListener('click', function () {
+      var grp = tog.closest('.sm-grp');
+      var open = !grp.classList.contains('open');
+      grp.classList.toggle('open', open);
+      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 
   function onKey(e) {
     if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }

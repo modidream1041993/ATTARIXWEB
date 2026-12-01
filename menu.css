@@ -29,5 +29,19 @@
 .sm-nav ul ul a{padding:8px 34px 8px 18px;font-weight:600;font-size:.95rem;color:var(--muted,#475569)}
 .sm-nav ul ul a[aria-current="page"]{color:var(--link,#1d4ed8)}
 .sm-nav .sm-div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line,#e2e8f0)}
+/* a collapsible group («الأنشطة»): the word is a link, the arrow beside it opens and closes the list */
+.sm-row{display:flex;align-items:center}
+.sm-row>a{flex:1;min-width:0}
+.sm-tog{flex-shrink:0;display:grid;place-items:center;width:44px;height:44px;margin-left:8px;padding:0;border:0;border-radius:10px;
+  background:transparent;color:var(--muted,#475569);cursor:pointer;font:inherit}
+.sm-tog:hover{background:var(--bg2,#f1f5f9)}
+.sm-tog:focus-visible{outline:2px solid var(--link,#1d4ed8);outline-offset:-2px}
+.sm-tog svg{transition:transform .2s ease}
+.sm-grp.open .sm-tog svg{transform:rotate(180deg)}
+/* closed: no height, and its links are out of the tab order and the screen reader (visibility) */
+.sm-sub{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s ease,visibility 0s linear .2s}
+.sm-sub>ul{min-height:0;overflow:hidden}
+.sm-grp.open .sm-sub{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .2s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.sm-tog svg,.sm-sub,.sm-grp.open .sm-sub{transition:none}}
 html.sm-lock{overflow:hidden}
 @media print{.sm,.sm-btn,.menu-btn{display:none!important}}
