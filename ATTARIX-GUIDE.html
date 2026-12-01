@@ -42,6 +42,10 @@
   .toc ol{padding-inline-start:22px;columns:2;column-gap:34px}
   .toc li{margin:4px 0;font-weight:600;break-inside:avoid}
   @media(max-width:640px){.toc ol{columns:1}}
+  /* A table wider than the screen scrolls inside its own box, never the whole page sideways (2026-12-01: the 4-column
+     «Alt + حرف» table needs ~354 px, more than a phone gives). On a wide screen the box changes nothing. */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}.tw>table{margin:0}
+  @media(max-width:640px){.tw th,.tw td{padding:7px 7px}.tw kbd{padding:2px 6px}}
 
   /* sections */
   section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin:18px 0;break-inside:avoid-page}
@@ -72,6 +76,7 @@
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 40px}
 
   @media print{
+    .tw{overflow:visible}
     body{background:#fff;font-size:12.5px}
     .print-btn{display:none}
     .cover{padding:34px 0}
@@ -191,14 +196,14 @@
   <h3>إضافة صنف</h3>
   <p>المنتجات ← «+ منتج جديد»: الاسم، الباركود (سيبه فاضي والبرنامج يولّد باركود EAN-13 صحيح)، سعر الشراء، سعر قطاعي، سعر جملة، الكمية، الفئة، حد إعادة الطلب (لما الكمية توصله يظهر تنبيه نواقص).</p>
   <h3>أزرار كل صنف في الجدول</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>الأيقونة</th><th>بتعمل إيه</th></tr>
     <tr><td>📦 وحدات البيع</td><td>عرّف كرتونة/دستة/علبة: عدد القطع + باركود خاص + سعر قطاعي وجملة للوحدة. المخزون يفضل بالقطعة.</td></tr>
     <tr><td>🗂 المتغيرات</td><td>مقاسات وألوان بباركود ومخزون لكل متغير (للملابس).</td></tr>
     <tr><td>📅 التشغيلات</td><td>تواريخ الصلاحية: سجل تشغيلة بتاريخ انتهاء وكمية — والجرس ينبهك قبل الانتهاء.</td></tr>
     <tr><td>📜 الحركة</td><td>كل فواتير البيع اللي الصنف ده اتباع فيها.</td></tr>
     <tr><td>🏷 ملصقات</td><td>طباعة ملصقات باركود للصنف.</td></tr>
-  </table>
+  </table></div>
   <div class="tip">💡 <b>Excel:</b> صدّر المنتجات، عدّل الأسعار بالجملة في الشيت، واستوردها تاني — التعديل بيتم بالمئات في دقيقة. وزر «توليد باركود للكل» يعمل باركود لأي صنف ملوش.</div>
 </section>
 
@@ -258,7 +263,7 @@
 <!-- 9 -->
 <section id="g9">
   <h2 class="sec"><span class="n">9</span>اقتراحات ذكية — استفد منها صح</h2>
-  <table>
+  <div class="tw"><table>
     <tr><th>الميزة</th><th>فين؟</th><th>إزاي تستفيد</th></tr>
     <tr><td><b>مساعد الشراء الذكي</b></td><td>التقارير ← اقتراحات الشراء</td><td>بيحسب سرعة بيع كل صنف ويقولك «يكفي لأيام» و«الكمية المقترحة». علّم على الأصناف واضغط «إنشاء فاتورة شراء بالمقترح» — فاتورة جاهزة. عدد أيام التغطية من الإعدادات ← الذكاء.</td></tr>
     <tr><td><b>ذاكرة آخر سعر</b></td><td>الكاشير تلقائيًا</td><td>اختر عميل ليه تاريخ شراء — أسعاره القديمة بتتطبق لوحدها.</td></tr>
@@ -268,7 +273,7 @@
     <tr><td><b>تنبيهات الشذوذ</b></td><td>الجرس تلقائيًا</td><td>«مبيعات أمس أقل من المعتاد» أو «خصومات اليوم أعلى من الطبيعي» — راجع فورًا.</td></tr>
     <tr><td><b>بيع الأقرب صلاحية</b></td><td>الكاشير تلقائيًا</td><td>تنبيه ببيع التشغيلة الأقرب انتهاءً الأول.</td></tr>
     <tr><td><b>مصاريف متكررة</b></td><td>المصاريف + الجرس</td><td>الإيجار والمرتبات بيتقيدوا لوحدهم أو بضغطة «قيد الآن».</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- 10 -->
@@ -306,14 +311,14 @@
 <!-- 12 -->
 <section id="g12">
   <h2 class="sec"><span class="n">12</span>الإعدادات (بالتبويبات)</h2>
-  <table>
+  <div class="tw"><table>
     <tr><th>التبويب</th><th>اللي فيه</th></tr>
     <tr><td><b>الشركة والمظهر</b></td><td>اسم المحل والعنوان والتليفون واللوجو (بيظهروا في المطبوعات) + العملة واللغة + الوضع الفاتح/الداكن ولون البرنامج.</td></tr>
     <tr><td><b>الفاتورة والبيع</b></td><td>نسبة الضريبة والرقم الضريبي، عرض ورق الإيصال (80/58مم)، تذييل الإيصال، نسبة الخصم اللي تحتاج موافقة مدير، الوضع الافتراضي (نقدي/آجل، ضريبة تلقائية).</td></tr>
     <tr><td><b>الذكاء والولاء</b></td><td>نقاط الولاء (مبلغ لكل نقطة وقيمتها)، أيام تغطية اقتراحات الشراء، كود دولة الواتساب (مصر 20).</td></tr>
     <tr><td><b>النسخ الاحتياطي</b></td><td>كل أنواع النسخ والاستعادة (القسم 14).</td></tr>
     <tr><td><b>الأمان والتراجع</b></td><td>صلاحيات الأدوار بالتفصيل، استرجاع المحذوف، إعادة تعيين البيانات.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- 13 -->
@@ -331,21 +336,21 @@
 <section id="g14">
   <h2 class="sec"><span class="n">14</span>النسخ الاحتياطي ونقل الجهاز 💾</h2>
   <div class="warn">⚠️ <b>أهم عادة:</b> البرنامج بياخد نسخة تلقائية كل يوم لوحده (بيحتفظ بآخر 30) — لكن نزّل نسخة على فلاشة أسبوعيًا كمان.</div>
-  <table>
+  <div class="tw"><table>
     <tr><th>النوع</th><th>يستخدم إمتى</th></tr>
     <tr><td><b>تصدير قاعدة البيانات</b> <span class="badge">الأضمن</span></td><td>نقل كل حاجة لجهاز جديد: صدّر الملف ← انقله ← استورده في الجهاز الجديد ← أعد التشغيل. كل شيء بينتقل بالظبط.</td></tr>
     <tr><td><b>نسخة JSON</b></td><td>نسخة احتياطية سريعة بضغطة، وتستعيدها من نفس المكان.</td></tr>
     <tr><td><b>باك أب Excel كامل</b></td><td>نفس النسخة الكاملة لكن بصيغة Excel تقدر تفتحها وتراجعها.</td></tr>
     <tr><td><b>تصدير/استيراد Excel للصفحات</b></td><td>تعديل جماعي للمنتجات/العملاء/الموردين في شيت.</td></tr>
     <tr><td><b>سجل النسخ التلقائية</b></td><td>استرجاع نسخة أي يوم من آخر 30 يوم بضغطة.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- 15 -->
 <section id="g15">
   <h2 class="sec"><span class="n">15</span>⌨️ مرجع الاختصارات الكامل</h2>
   <h3>في أي شاشة</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>الاختصار</th><th>الوظيفة</th></tr>
     <tr><td><kbd>Ctrl + K</kbd></td><td>البحث الشامل: صفحات، عملاء، منتجات، أرقام فواتير</td></tr>
     <tr><td><kbd>F2</kbd></td><td>فاتورة بيع جديدة (من أي شاشة)</td></tr>
@@ -353,18 +358,18 @@
     <tr><td><kbd>/</kbd></td><td>الانتقال لخانة البحث في الصفحة الحالية</td></tr>
     <tr><td><kbd>Enter</kbd></td><td>الانتقال للخانة التالية في أي استمارة</td></tr>
     <tr><td><kbd>Esc</kbd></td><td>إغلاق / رجوع</td></tr>
-  </table>
+  </table></div>
   <h3>التنقل السريع — <kbd>Alt</kbd> + حرف (شغال عربي وإنجليزي)</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>الاختصار</th><th>يفتح</th><th>الاختصار</th><th>يفتح</th></tr>
     <tr><td><kbd>Alt + H</kbd></td><td>الرئيسية</td><td><kbd>Alt + U</kbd></td><td>الموردون</td></tr>
     <tr><td><kbd>Alt + N</kbd></td><td>فاتورة جديدة</td><td><kbd>Alt + R</kbd></td><td>التقارير</td></tr>
     <tr><td><kbd>Alt + I</kbd></td><td>الفواتير</td><td><kbd>Alt + G</kbd></td><td>المحاسبة</td></tr>
     <tr><td><kbd>Alt + P</kbd></td><td>المنتجات</td><td><kbd>Alt + E</kbd></td><td>المصاريف</td></tr>
     <tr><td><kbd>Alt + C</kbd></td><td>العملاء</td><td><kbd>Alt + T</kbd></td><td>الإعدادات</td></tr>
-  </table>
+  </table></div>
   <h3>شاشة البيع (الكاشير)</h3>
-  <table>
+  <div class="tw"><table>
     <tr><th>الاختصار</th><th>الوظيفة</th></tr>
     <tr><td><kbd>F8</kbd></td><td>⚡ بيع كاش + طباعة + فاتورة جديدة (الأسرع)</td></tr>
     <tr><td dir="rtl"><kbd>F4</kbd> أو <kbd>Ctrl + S</kbd></td><td>حفظ الفاتورة</td></tr>
@@ -373,13 +378,13 @@
     <tr><td><kbd>Ctrl + N</kbd></td><td>فاتورة جديدة</td></tr>
     <tr><td><kbd>Esc</kbd></td><td>خروج (بيسأل لو فيه أصناف غير محفوظة)</td></tr>
     <tr><td>مسح باركود</td><td>يضيف الصنف فورًا حتى لو مش واقف على خانة البحث</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- 16 -->
 <section id="g16">
   <h2 class="sec"><span class="n">16</span>حلول المشاكل الشائعة 🔧</h2>
-  <table>
+  <div class="tw"><table>
     <tr><th>المشكلة</th><th>الحل</th></tr>
     <tr><td>ويندوز بيحذر عند التثبيت (شاشة زرقاء SmartScreen)</td><td>طبيعي للبرامج الجديدة غير الموقّعة — اضغط <b>More info ← Run anyway</b>.</td></tr>
     <tr><td>الطابعة الحرارية بتطبع فاضي أو مقصوص</td><td>من الإعدادات ← الفاتورة والبيع، ظبط عرض الإيصال (80 أو 58 مم) على مقاس الورق، وتأكد إنها الطابعة الافتراضية في ويندوز.</td></tr>
@@ -389,7 +394,7 @@
     <tr><td>الكاشير نسي كلمة السر</td><td>المدير يدخل بحسابه ← المستخدمون ← تعديل ← كلمة سر جديدة أو PIN.</td></tr>
     <tr><td>عايز أبدأ من الأول (بيانات تجريبية كانت للتعلم)</td><td>الإعدادات ← الأمان ← «إعادة تعيين» ← اختر «مسح البيانات مع الاحتفاظ بالدخول» — بياخد نسخة احتياطية تلقائيًا قبل المسح.</td></tr>
     <tr><td>أي مشكلة تانية</td><td>واتساب الدعم: <b>{{contact.phoneDisplay}}</b> — ابعت لقطة شاشة للمشكلة.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 </div>

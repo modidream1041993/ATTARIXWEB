@@ -40,5 +40,11 @@ The site's own version (package.json). Not shown on the site. The app's version 
   only (madgenius.html included). Two small files, menu.js and menu.css; no library. The guide gets a floating ☰,
   madgenius.html one in its own header. The old phone-only ☰ dropdown of the header links is retired.
 
+### User guide on phones
+- /ATTARIX-GUIDE no longer scrolls sideways on a phone (it was 15 px wider than a 390 px screen, also on the live
+  site): the 4-column «Alt + حرف» shortcut table needs ~354 px. Every guide table now sits in a box that scrolls by
+  itself, and phones get tighter cells and key badges. Wide screens are unchanged: every element at 768, 1024 and
+  1280 px measured in the same place and size before and after.
+
 ## 1.0.0
 - Everything before this file (no version was recorded).
