@@ -1,10 +1,16 @@
 // The shape of content/activities.json — the activity pages (صفحات الأنشطة). Strict, like schema.mjs: a missing
 // field, an unknown key, a wrong type, a duplicate slug or an icon the sprite does not hold FAILS the build, every
 // problem named. Kept apart from site.json so the content panel's schema for that file is untouched.
+//
+// v2 (owner, 2026-12-01): each page is hero → 3–5 problems with the feature that solves each → 3–4 steps
+// («إزاي بيشتغل في محلك») → ONE recommended package (its price read from site.json) → 4–6 questions, one of them
+// about working without internet.
 
 export const SLUG = /^[a-z][a-z0-9-]*$/;
-// Only two values: no badge (every edition has it), or «تاجر» (the app's FEATURES map says «تاجر» and up).
-export const EDITIONS = ['', 'تاجر'];
+// No badge (every edition has it), «تاجر» (the app's FEATURES map says «تاجر» and up), or «أعمال» (several devices).
+export const EDITIONS = ['', 'تاجر', 'أعمال'];
+// The package a page recommends: a plan name in site.json.
+export const PLANS = ['كاشير', 'تاجر', 'أعمال'];
 
 const str = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -38,9 +44,11 @@ export function activitiesProblems(c, icons) {
     if (!str(v)) problems.push(`${where}: must be a non-empty string`);
     else if (!icons.includes(v)) problems.push(`${where}: no icon «${v}» in the sprite`);
   };
-  if (!keys(c, ['version', 'hub', 'offline', 'pages'], 'activities', problems)) return problems;
-  if (c.version !== 1) problems.push('activities.version: must be 1');
+  if (!keys(c, ['version', 'hub', 'cta', 'offline', 'pages'], 'activities', problems)) return problems;
+  if (c.version !== 2) problems.push('activities.version: must be 2');
   if (keys(c.hub, ['title', 'description', 'h1', 'sub'], 'hub', problems)) strings(c.hub, ['title', 'description', 'h1', 'sub'], 'hub', problems);
+  const CTA = ['trial', 'whatsapp', 'header', 'endTitle', 'endSub'];
+  if (keys(c.cta, CTA, 'cta', problems)) strings(c.cta, CTA, 'cta', problems);
   if (keys(c.offline, ['title', 'sub', 'points'], 'offline', problems)) {
     strings(c.offline, ['title', 'sub'], 'offline', problems);
     list(c.offline.points, 'offline.points', problems, { min: 2, max: 6 }).forEach((p, i) => {
@@ -53,28 +61,35 @@ export function activitiesProblems(c, icons) {
   const seen = new Set();
   list(c.pages, 'pages', problems).forEach((p, i) => {
     const at = `pages[${i}]`;
-    if (!keys(p, ['slug', 'name', 'waName', 'icon', 'tile', 'title', 'description', 'question', 'answer', 'features', 'reel', 'faq'], at, problems)) return;
-    strings(p, ['slug', 'name', 'waName', 'tile', 'title', 'description', 'question', 'answer'], at, problems);
+    const PAGE = ['slug', 'name', 'waName', 'icon', 'tile', 'title', 'description', 'question', 'answer', 'problems', 'steps', 'plan', 'planWhy', 'reel', 'faq'];
+    if (!keys(p, PAGE, at, problems)) return;
+    strings(p, ['slug', 'name', 'waName', 'tile', 'title', 'description', 'question', 'answer', 'planWhy'], at, problems);
     if (str(p.slug)) {
       if (!SLUG.test(p.slug)) problems.push(`${at}.slug: «${p.slug}» is not a lowercase slug`);
       if (seen.has(p.slug)) problems.push(`${at}.slug: «${p.slug}» is used twice`);
       seen.add(p.slug);
     }
     icon(p.icon, `${at}.icon`);
-    list(p.features, `${at}.features`, problems, { min: 4, max: 6 }).forEach((f, j) => {
-      const fat = `${at}.features[${j}]`;
-      if (!keys(f, ['icon', 'title', 'text', 'edition'], fat, problems)) return;
+    list(p.problems, `${at}.problems`, problems, { min: 3, max: 5 }).forEach((f, j) => {
+      const fat = `${at}.problems[${j}]`;
+      if (!keys(f, ['icon', 'pain', 'title', 'text', 'edition'], fat, problems)) return;
       icon(f.icon, `${fat}.icon`);
-      strings(f, ['title', 'text'], fat, problems);
-      if (!EDITIONS.includes(f.edition)) problems.push(`${fat}.edition: must be "" or «تاجر»`);
+      strings(f, ['pain', 'title', 'text'], fat, problems);
+      if (!EDITIONS.includes(f.edition)) problems.push(`${fat}.edition: must be "", «تاجر» or «أعمال»`);
     });
+    list(p.steps, `${at}.steps`, problems, { min: 3, max: 4 }).forEach((s, j) => {
+      if (!str(s)) problems.push(`${at}.steps[${j}]: must be a non-empty string`);
+    });
+    if (!PLANS.includes(p.plan)) problems.push(`${at}.plan: must be one of ${PLANS.join(' / ')}`);
     if (p.reel !== null && keys(p.reel, ['src', 'poster', 'caption', 'label'], `${at}.reel`, problems)) {
       strings(p.reel, ['src', 'poster', 'caption', 'label'], `${at}.reel`, problems);
       for (const k of ['src', 'poster']) if (str(p.reel[k]) && !p.reel[k].startsWith('/')) problems.push(`${at}.reel.${k}: must be an absolute path`);
     }
-    list(p.faq, `${at}.faq`, problems, { min: 4, max: 5 }).forEach((f, j) => {
+    const faq = list(p.faq, `${at}.faq`, problems, { min: 4, max: 6 });
+    faq.forEach((f, j) => {
       if (keys(f, ['q', 'a'], `${at}.faq[${j}]`, problems)) strings(f, ['q', 'a'], `${at}.faq[${j}]`, problems);
     });
+    if (faq.length && !faq.some((f) => f && /من غير نت/.test(f.q))) problems.push(`${at}.faq: no question about working without internet («من غير نت»)`);
   });
   return problems;
 }

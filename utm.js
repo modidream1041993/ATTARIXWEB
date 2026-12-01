@@ -3,6 +3,9 @@
  * - أول صفحة بيفتحها الزائر ومعاها utm_* (من إعلان أو بوست) بتتحفظ في الجلسة (sessionStorage).
  * - كل رابط للتحميل (/download أو download.html) في أي صفحة بعد كده بياخدها في آخره.
  * - معاملات الرابط نفسه ماتتغيرش، ومعامل موجود في الرابط مايتكتبش فوقه.
+ * - صفحات الأنشطة روابطها فيها utm_source=site&utm_medium=activity_page&utm_campaign=<الصفحة> (قرار المالك،
+ *   2026-12-01): دي بتتطبّق بس لو الزائر جه من غير utm_*. لو جه بمعاملاته، بتتشال معاملات الصفحة وتتحط بتاعته.
+ *   ومعاملات الموقع نفسه (utm_source=site) ماتتحفظش كأنها مصدر الزيارة.
  * - الواتساب مالوش دعوة: wa.me بيتجاهل أي معاملات، ورسالته بتقول اسم الصفحة بس (قرار المالك).
  */
 (function (root) {
@@ -41,20 +44,49 @@
     return s + (q >= 0 ? (s.length > q + 1 ? '&' : '') : '?') + add.join('&') + hash;
   }
 
-  var api = { utmPairs: utmPairs, isDownload: isDownload, withUtm: withUtm };
+  /** href with every utm_* removed (the rest of the query and the #hash kept). */
+  function stripUtm(href) {
+    var s = String(href), hash = '';
+    var h = s.indexOf('#');
+    if (h >= 0) { hash = s.slice(h); s = s.slice(0, h); }
+    var q = s.indexOf('?');
+    if (q < 0) return href;
+    var keep = s.slice(q + 1).split('&').filter(function (kv) {
+      var k = decodeURIComponent(kv.split('=')[0].replace(/\+/g, ' '));
+      return kv && !/^utm_[a-z0-9_]+$/i.test(k);
+    });
+    return s.slice(0, q) + (keep.length ? '?' + keep.join('&') : '') + hash;
+  }
+
+  /** Are these the site's own tags (an activity page's link), not where the visitor came from? */
+  function isOwn(pairs) {
+    return pairs.some(function (p) { return p[0].toLowerCase() === 'utm_source' && p[1] === 'site'; });
+  }
+
+  /** The href a download link should carry: `visitor` = the utm_* the visitor arrived with ([] if none),
+   *  `here` = the utm_* of this page's URL. The visitor's own win over a link's defaults (data-utm-page). */
+  function resolve(href, isPageDefault, visitor, here) {
+    if (visitor.length) return withUtm(isPageDefault ? stripUtm(href) : href, visitor);
+    return withUtm(href, here);
+  }
+
+  var api = { utmPairs: utmPairs, isDownload: isDownload, withUtm: withUtm, stripUtm: stripUtm, isOwn: isOwn, resolve: resolve };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.ATTARIX_UTM = api;
 
   function apply() {
-    var pairs = utmPairs(location.search);
+    var here = utmPairs(location.search);
+    var visitor = here.length && !isOwn(here) ? here : [];
     try {
-      if (pairs.length) sessionStorage.setItem(KEY, JSON.stringify(pairs));
-      else pairs = JSON.parse(sessionStorage.getItem(KEY) || '[]');
+      if (visitor.length) sessionStorage.setItem(KEY, JSON.stringify(visitor));
+      else visitor = JSON.parse(sessionStorage.getItem(KEY) || '[]');
     } catch (e) { /* storage blocked: carry only what this URL has */ }
-    if (!pairs.length) return;
+    if (!visitor.length && !here.length) return;
     document.querySelectorAll('a[href]').forEach(function (a) {
       var href = a.getAttribute('href');
-      if (isDownload(href)) a.setAttribute('href', withUtm(href, pairs));
+      if (!isDownload(href)) return;
+      var own = isOwn(utmPairs(href.indexOf('?') >= 0 ? href.slice(href.indexOf('?')).split('#')[0] : ''));
+      a.setAttribute('href', resolve(href, own, visitor, here));
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);

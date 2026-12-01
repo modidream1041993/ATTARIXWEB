@@ -24,6 +24,17 @@ export function readSprite(indexHtml) {
   return { sprite: m[0], ids };
 }
 
+/** The download link of an activity page: the page's own utm_* (owner, 2026-12-01). utm.js swaps them for the
+ *  visitor's own when the visitor arrived with any, so an ad's attribution is never overwritten. */
+export function downloadHref(campaign) {
+  return `/download?utm_source=site&utm_medium=activity_page&utm_campaign=${campaign}`;
+}
+
+/** The badge under a problem's feature, from its edition. */
+export function badgeOf(edition) {
+  return { '': '', 'تاجر': 'في باقة تاجر وأعلى', 'أعمال': 'في باقة أعمال' }[edition];
+}
+
 /** «… جاي من الموقع …» from site.json, naming the page the visitor came from (owner, 2026-11-26: option a). */
 export function waMessageFor(baseMessage, pageName) {
   const at = 'جاي من الموقع';
@@ -33,7 +44,7 @@ export function waMessageFor(baseMessage, pageName) {
 
 const ld = (obj) => `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2).replace(/</g, '\\u003c')}\n</script>`;
 
-/** The offer, from site.json's priced plans only («أعمال» has no price and is left out, never invented). */
+/** The offer, from site.json's priced plans only (a plan with no price is left out, never invented). */
 export function offerOf(site) {
   const priced = site.plans.items.filter((p) => typeof p.monthly === 'number');
   const monthly = priced.map((p) => p.monthly);
@@ -89,8 +100,8 @@ export function renderActivities({ root, view, site }) {
   const out = [];
 
   const hubUrl = `${SITE_URL}${HUB_PATH}`;
-  const hub = { ...acts.hub, url: hubUrl, waMsg: waMessageFor(site.contact.waMessage, 'الأنشطة') };
-  const hubHtml = render(hubTpl, { ...view, hub, offline: acts.offline, pages: acts.pages }, 'activities-hub.template.html');
+  const hub = { ...acts.hub, url: hubUrl, waMsg: waMessageFor(site.contact.waMessage, 'الأنشطة'), dl: downloadHref('activities') };
+  const hubHtml = render(hubTpl, { ...view, hub, cta: acts.cta, offline: acts.offline, pages: acts.pages }, 'activities-hub.template.html');
   out.push({
     path: 'activities.html',
     html: finish(hubHtml, 'activities.html', { sprite, jsonLd: jsonLdFor(site, { url: hubUrl, name: 'ATTARIX', description: acts.hub.description }) }),
@@ -98,15 +109,20 @@ export function renderActivities({ root, view, site }) {
 
   for (const p of acts.pages) {
     const url = `${SITE_URL}${HUB_PATH}/${p.slug}`;
+    // The recommended package is site.json's own plan, as the prices section renders it — never a typed price.
+    const rec = view.plans.items.find((x) => x.name === p.plan);
+    if (!rec) throw new Error(`activities.json: ${p.slug} recommends «${p.plan}», which content/site.json has no plan for`);
     const page = {
       ...p,
       url,
+      dl: downloadHref(p.slug),
       waMsg: waMessageFor(site.contact.waMessage, p.waName),
       ogImage: p.reel ? `${SITE_URL}${p.reel.poster}` : DEFAULT_OG_IMAGE,
-      hasMerchant: p.features.some((f) => f.edition !== ''),
+      problems: p.problems.map((x) => ({ ...x, badge: badgeOf(x.edition) })),
+      rec,
     };
     const others = acts.pages.filter((o) => o.slug !== p.slug).map((o) => ({ slug: o.slug, name: o.name }));
-    const html = render(pageTpl, { ...view, page, offline: acts.offline, others }, `activity:${p.slug}`);
+    const html = render(pageTpl, { ...view, page, cta: acts.cta, others }, `activity:${p.slug}`);
     out.push({
       path: `activities/${p.slug}.html`,
       html: finish(html, `activities/${p.slug}.html`, {

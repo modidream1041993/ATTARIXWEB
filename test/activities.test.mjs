@@ -22,7 +22,8 @@ const read = (f) => readFileSync(join(ROOT, f), 'utf8');
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const acts = JSON.parse(read('content/activities.json'));
 const site = JSON.parse(read('content/site.json'));
-const SLUGS = ['grocery', 'clothing', 'mobiles', 'pharmacy', 'auto-parts', 'restaurant', 'wholesale'];
+const SLUGS = ['grocery', 'clothing', 'mobiles', 'pharmacy', 'herbs', 'auto-parts', 'restaurant', 'maintenance', 'wholesale'];
+const dl = (slug) => `/download?utm_source=site&amp;utm_medium=activity_page&amp;utm_campaign=${slug}`;
 
 let out;
 const page = (p) => readFileSync(join(out, p), 'utf8');
@@ -32,9 +33,32 @@ test.before(() => {
 });
 test.after(() => rmSync(out, { recursive: true, force: true }));
 
-test('the seven activities the owner named, in his order, with the approved slugs', () => {
+test('the nine activities (v2, owner 2026-12-01): the eight of the brief plus wholesale, every live slug kept', () => {
   assert.deepEqual(acts.pages.map((p) => p.slug), SLUGS);
-  assert.deepEqual(acts.pages.map((p) => p.name), ['بقالة وسوبر ماركت', 'ملابس وأحذية', 'موبايلات وإكسسوارات', 'صيدلية وعطارة', 'قطع غيار', 'مطعم وكافيه', 'تجار الجملة']);
+  assert.deepEqual(acts.pages.map((p) => p.name), ['بقالة وسوبر ماركت', 'ملابس وأحذية', 'موبايلات وإكسسوارات', 'صيدليات', 'عطارة', 'قطع غيار', 'مطاعم وكافيهات', 'مراكز صيانة وخدمة فنية', 'تجار الجملة']);
+});
+
+test('each page: 3–5 problems, 3–4 steps, one recommended package that site.json prices, 4–6 questions incl. offline', () => {
+  for (const p of acts.pages) {
+    assert.ok(p.problems.length >= 3 && p.problems.length <= 5, p.slug);
+    assert.ok(p.steps.length >= 3 && p.steps.length <= 4, p.slug);
+    assert.ok(p.faq.length >= 4 && p.faq.length <= 6, p.slug);
+    assert.ok(p.faq.some((f) => f.q === 'شغال من غير نت؟'), `${p.slug}: «شغال من غير نت؟»`);
+    const plan = site.plans.items.find((x) => x.name === p.plan);
+    assert.ok(plan && typeof plan.monthly === 'number', `${p.slug}: «${p.plan}» has a price in site.json`);
+  }
+  // «في باقة أعمال» where a shop benefits from several devices (owner): supermarket, restaurant, wholesale.
+  for (const slug of ['grocery', 'restaurant', 'wholesale']) {
+    assert.ok(acts.pages.find((p) => p.slug === slug).problems.some((x) => x.edition === 'أعمال'), slug);
+    assert.ok(page(`activities/${slug}.html`).includes('<em class="ed">في باقة أعمال</em>'), slug);
+  }
+});
+
+test('the copy is gender-neutral: no masculine or feminine imperative, «إنت» or «-ك» in activities.json', () => {
+  const words = JSON.stringify(acts).split(/[\s«»"(),.،؟:—…]+/);
+  const BANNED = ['حمّل', 'حمل', 'جرّب', 'جرب', 'جرّبه', 'جربه', 'كلمنا', 'كلّمنا', 'إنت', 'انت', 'إنتي', 'اختار', 'اختاري', 'سجّل', 'سجل', 'صوّر', 'صور', 'اطبع', 'تقدر', 'تقدري', 'محلك', 'نشاطك', 'شغلك', 'عندك', 'بتاعك', 'حسابك', 'بياناتك', 'جهازك'];
+  for (const w of BANNED) assert.ok(!words.includes(w), `«${w}»`);
+  assert.equal(acts.cta.trial, 'ابدأ تجربة 30 يوم ببلاش', 'the owner\'s button text');
 });
 
 test('the content file is strict: a missing field, an unknown key, a bad slug, an unknown icon or edition all fail', () => {
@@ -46,15 +70,17 @@ test('the content file is strict: a missing field, an unknown key, a bad slug, a
   bad.pages[2].slug = 'Mobiles!';
   bad.pages[3].slug = 'grocery';
   bad.pages[4].icon = 'i-nope';
-  bad.pages[5].features[0].edition = 'أعمال';
+  bad.pages[5].problems[0].edition = 'Pro';
   bad.pages[6].faq = bad.pages[6].faq.slice(0, 2);
+  bad.pages[7].plan = 'ذهبية';
+  bad.pages[8].faq = bad.pages[8].faq.filter((f) => !/من غير نت/.test(f.q));
   const problems = activitiesProblems(bad, ids).join('\n');
-  for (const want of ['pages[0].answer: missing', 'pages[1].extra: unknown key', 'not a lowercase slug', '«grocery» is used twice', 'no icon «i-nope»', 'edition: must be', 'pages[6].faq: 2 items']) {
+  for (const want of ['pages[0].answer: missing', 'pages[1].extra: unknown key', 'not a lowercase slug', '«grocery» is used twice', 'no icon «i-nope»', 'edition: must be', 'pages[6].faq: 2 items', 'pages[7].plan: must be', 'pages[8].faq: no question about working without internet']) {
     assert.ok(problems.includes(want), `expected «${want}» in:\n${problems}`);
   }
 });
 
-test('all eight pages are built, and nothing is left unrendered', () => {
+test('all ten pages are built, and nothing is left unrendered', () => {
   for (const p of ['activities.html', ...SLUGS.map((s) => `activities/${s}.html`)]) {
     const h = page(p);
     assert.doesNotMatch(h, /\{\{|<!--@SPRITE-->|<!--@LDJSON-->/, p);
@@ -78,7 +104,7 @@ test('every page carries its SEO: title, description, canonical and og:url on at
     assert.ok(app, `${file}: SoftwareApplication`);
     assert.equal(app.url, url);
     assert.equal(app.offers.lowPrice, '499');
-    assert.equal(app.offers.highPrice, '1499');
+    assert.equal(app.offers.highPrice, '2499');
     assert.equal(app.offers.priceCurrency, 'EGP');
     if (p) {
       const faq = blocks.find((b) => b['@type'] === 'FAQPage');
@@ -90,24 +116,45 @@ test('every page carries its SEO: title, description, canonical and og:url on at
   }
 });
 
-test('the prices are site.json\'s, never typed into a page; «أعمال» stays «قريبًا»', () => {
-  const [cashier, merchant, business] = site.plans.items;
-  assert.equal(business.priceText, 'قريبًا');
-  for (const s of SLUGS) {
-    const h = page(`activities/${s}.html`);
-    assert.ok(h.includes(`<s>${cashier.monthlyWas} ج/شهر</s> ${cashier.monthly} ج/شهر`), `${s}: كاشير monthly`);
-    assert.ok(h.includes('4,990 ج/سنة'), `${s}: كاشير yearly`);
-    assert.ok(h.includes(`<s>2,999 ج/شهر</s> 1,499 ج/شهر`) && merchant.monthly === 1499, `${s}: تاجر`);
-    assert.ok(h.includes('14,999 ج/سنة'), `${s}: تاجر yearly`);
-    assert.ok(h.includes('<p class="price">قريبًا</p>'), `${s}: أعمال`);
-    assert.ok(h.includes(`${site.plans.hrAddon.monthly} ج/شهر`), `${s}: the HR add-on`);
+test('the recommended package is site.json\'s plan with site.json\'s price, never typed into a page', () => {
+  const PRICE = {
+    'كاشير': '<p class="price"><s>999 ج/شهر</s> 499 ج/شهر <span class="alt">أو <s>9,990</s> 4,990 ج/سنة (شهرين ببلاش)</span></p>',
+    'تاجر': '<p class="price"><s>2,999 ج/شهر</s> 1,499 ج/شهر <span class="alt">أو <s>29,999</s> 14,999 ج/سنة (شهرين ببلاش)</span></p>',
+  };
+  for (const p of acts.pages) {
+    const h = page(`activities/${p.slug}.html`);
+    assert.ok(h.includes(`<h3>${p.plan}</h3>`), `${p.slug}: the card names «${p.plan}»`);
+    assert.ok(h.includes(PRICE[p.plan]), `${p.slug}: «${p.plan}» price`);
+    assert.equal((h.match(/<p class="price">/g) || []).length, 1, `${p.slug}: one package card`);
+    assert.ok(h.includes('<a href="/#plans">كل الباقات والأسعار ←</a>'), `${p.slug}: the link to every package`);
   }
+  assert.equal(acts.pages.find((p) => p.slug === 'herbs').plan, 'كاشير');
+});
+
+test('«أعمال» is available (owner, 2026-12-01): priced from 95e095e, shipped features only, nothing unbuilt shown as available', () => {
+  const b = site.plans.items.find((p) => p.name === 'أعمال');
+  assert.equal(b.priceText, '');
+  assert.deepEqual([b.monthly, b.yearly, b.monthlyWas, b.yearlyWas], [2499, 24990, null, null]);
+  assert.deepEqual(b.bullets, [
+    'كل مزايا تاجر',
+    'الموارد البشرية والرواتب',
+    'تشغيل المحل على أكتر من جهاز على شبكة المحل، من غير إنترنت',
+    'الجهاز الرئيسي + جهازين — كل جهاز إضافي 299 ج.م شهريًا (2,990 سنويًا)',
+    'تطبيق الموبايل للمتابعة — قريبًا',
+  ]);
+  const home = page('index.html');
+  assert.ok(home.includes('2,499 ج/شهر <span class="alt">أو 24,990 ج/سنة (شهرين ببلاش)</span>'), 'home: the price');
+  assert.ok(!home.includes('<p class="price">قريبًا</p>'), 'home: no «قريبًا» price');
+  const text = JSON.stringify(site);
+  for (const unbuilt of ['الفروع', 'الفاتورة الإلكترونية', 'السحابة', 'أندرويد']) assert.ok(!text.includes(unbuilt), `site.json: «${unbuilt}»`);
+  // The one «قريبًا» left says so on its own line.
+  assert.deepEqual(text.match(/[^"]*قريبًا[^"]*/g), ['تطبيق الموبايل للمتابعة — قريبًا']);
 });
 
 test('the owner\'s wording rules: no API key, no sync, no IMEI, no FEFO, no distributors on these pages', () => {
   for (const p of ['activities.html', ...SLUGS.map((s) => `activities/${s}.html`)]) {
     const text = page(p).replace(/<script[\s\S]*?<\/script>/g, '');
-    for (const word of ['مفتاح', 'API', 'مزامنة', 'IMEI', 'الموزّعين', 'الموزعين', 'كرتونة 24', 'اطلب 24']) assert.ok(!text.includes(word), `${p}: «${word}»`);
+    for (const word of ['مفتاح', 'API', 'مزامنة', 'IMEI', 'الموزّعين', 'الموزعين', 'كرتونة 24', 'اطلب 24', 'قريبًا', 'الفروع']) assert.ok(!text.includes(word), `${p}: «${word}»`);
   }
   const ph = acts.pages.find((p) => p.slug === 'pharmacy');
   assert.ok(ph.faq.some((f) => /قاعدة بيانات أدوية/.test(f.q) && /^لأ/.test(f.a)), 'the honest pharmacy FAQ');
@@ -119,6 +166,8 @@ test('the WhatsApp buttons name the page the visitor came from (owner: option a)
     assert.ok(msg.includes(`جاي من صفحة «${p.waName}» في الموقع`));
     const h = page(`activities/${p.slug}.html`);
     assert.ok(h.split(`data-wa-msg="${msg}"`).length >= 4, `${p.slug}: hero, end and floating buttons`);
+    assert.ok(h.includes('<use href="#i-wa"/></svg>رسالة واتساب</a>'), `${p.slug}: «رسالة واتساب»`);
+    assert.ok(h.includes('<p class="credit" dir="rtl" style="margin-top:6px">من تطوير <a href="/madgenius" dir="ltr">Mad Genius</a></p>'), `${p.slug}: the credit`);
   }
   assert.throws(() => waMessageFor('مرحبا', 'x'), /no longer says/);
 });
@@ -176,7 +225,7 @@ test('_redirects: the developer page moved to /madgenius (one hop from every old
 // utm.js, its pure part, run as the browser would load it but with a CommonJS `module` to read the functions.
 const sandbox = { module: { exports: {} } };
 vm.runInNewContext(read('utm.js'), sandbox);
-const { utmPairs, isDownload, withUtm } = sandbox.module.exports;
+const { utmPairs, isDownload, withUtm, stripUtm, isOwn, resolve } = sandbox.module.exports;
 
 test('utm_* are kept on the way to the download page; nothing else is', () => {
   const pairs = utmPairs('?utm_source=facebook&utm_campaign=reel%201&fbclid=x&utm_empty=&ref=y');
@@ -189,10 +238,21 @@ test('utm_* are kept on the way to the download page; nothing else is', () => {
   for (const h of ['/downloads', 'https://wa.me/201090246299', '/activities/grocery', 'https://github.com/x/download']) assert.ok(!isDownload(h), h);
 });
 
-test('every activity page loads utm.js and its download buttons go to /download', () => {
+test('activity-page download links carry the page\'s utm_* only when the visitor brought none (owner, 2026-12-01)', () => {
+  const own = '/download?utm_source=site&utm_medium=activity_page&utm_campaign=herbs';
+  const fb = utmPairs('?utm_source=facebook&utm_campaign=reel');
+  assert.equal(resolve(own, true, fb, fb), '/download?utm_source=facebook&utm_campaign=reel', 'the visitor\'s own win');
+  assert.equal(resolve(own, true, [], []), own, 'no utm_* brought: the page\'s');
+  assert.equal(resolve('/download#x', false, [], utmPairs(own.slice(9))), '/download?utm_source=site&utm_medium=activity_page&utm_campaign=herbs#x', 'the download page passes the site\'s tags on');
+  assert.equal(stripUtm('/download?x=1&utm_source=site&utm_campaign=a#h'), '/download?x=1#h');
+  assert.equal(stripUtm('/download?utm_source=site'), '/download');
+  assert.ok(isOwn(utmPairs(own.slice(9))));
+  assert.ok(!isOwn(fb), 'an ad\'s tags are the visit\'s source');
   for (const s of SLUGS) {
     const h = page(`activities/${s}.html`);
     assert.ok(h.includes('<script src="/utm.js"></script>'));
-    assert.ok((h.match(/href="\/download"/g) || []).length >= 3, s);
+    assert.ok(h.split(`href="${dl(s)}"`).length - 1 >= 5, `${s}: menu, header, hero, package and end`);
+    assert.ok(h.includes('ابدأ تجربة 30 يوم ببلاش</a>'), s);
   }
+  assert.ok(page('activities.html').includes(`href="${dl('activities')}"`), 'the hub');
 });
