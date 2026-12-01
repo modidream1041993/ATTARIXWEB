@@ -24,15 +24,7 @@
       if (el) { el.href = waUrl(defaultMsg); el.target = "_blank"; el.rel = "noopener"; }
     });
 
-    var menuBtn = document.getElementById('menuBtn');
-    var navLinks = document.querySelector('.nav-links');
-    if (menuBtn && navLinks) {
-      menuBtn.addEventListener('click', function () {
-        var open = navLinks.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuBtn.textContent = open ? '✕' : '☰';
-      });
-    }
+    // ☰ opens the side menu of every page (menu.js, owner 2026-12-01) — it no longer drops the header links down.
 
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {

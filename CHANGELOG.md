@@ -31,5 +31,14 @@ The site's own version (package.json). Not shown on the site. The app's version 
 - «أعمال» card: «تطبيق الموبايل للمتابعة — قريبًا» removed (nothing unbuilt is promised); a WhatsApp line under its
   button, «عايز تجرّب أكتر من جهاز؟ كلّمنا واتساب.» (site.json plan field waNote, optional).
 
+### Site menu (every public page)
+- A ☰ button in the header of every public page (desktop and phone) opens a side drawer from the right listing
+  every public page: الرئيسية · الأنشطة (and its nine pages) · الأسعار · تحميل البرنامج · ما الجديد · المنتجات ·
+  دليل الاستخدام · عنّا · Mad Genius · الخصوصية · الشروط. Closed by default; closes with ✕, a tap outside or Esc;
+  the current page is marked; focus stays inside while open and returns to ☰ after (aria-expanded, a labelled dialog).
+- Injected by the build (site-build/menu.mjs) between <!--@menu--> markers, so every page is its source plus the menu
+  only (madgenius.html included). Two small files, menu.js and menu.css; no library. The guide gets a floating ☰,
+  madgenius.html one in its own header. The old phone-only ☰ dropdown of the header links is retired.
+
 ## 1.0.0
 - Everything before this file (no version was recorded).

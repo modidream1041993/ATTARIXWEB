@@ -10,6 +10,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, TEMPLATES } from '../site-build/build.mjs';
+import { stripMenu } from '../site-build/menu.mjs';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url));
 const ADDED = '<link rel="canonical" href="https://attarix.net/madgenius">\n<meta property="og:url" content="https://attarix.net/madgenius">\n';
@@ -42,12 +43,14 @@ test('/mad-genius, /mad-genius.html and /mad-genius/ are 301 straight to /madgen
   assert.doesNotMatch(sm, /attarix\.net\/mad-genius</);
 });
 
-test('the build ships it byte for byte, and leaves latest-update.json alone', () => {
+test('the build ships it byte for byte plus the site menu only (owner, 2026-12-01), and leaves latest-update.json alone', () => {
   assert.ok(!TEMPLATES.includes('madgenius.html'), 'never rendered from content');
   const out = mkdtempSync(join(tmpdir(), 'mg-'));
   try {
     build({ outDir: out, env: {} });
-    assert.ok(read('madgenius.html').equals(readFileSync(join(out, 'madgenius.html'))));
+    const shipped = readFileSync(join(out, 'madgenius.html'), 'utf8');
+    assert.ok(shipped.includes('id="siteMenu"') && shipped.includes('id="menuBtn"'), 'the site menu is on it');
+    assert.equal(stripMenu(shipped), read('madgenius.html').toString('utf8'), 'nothing but the menu was added');
     assert.ok(!existsSync(join(out, 'mad-genius.html')));
     assert.ok(read('latest-update.json').equals(readFileSync(join(out, 'latest-update.json'))));
   } finally {

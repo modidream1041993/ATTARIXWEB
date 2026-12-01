@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { render } from './lib/template.mjs';
 import { assertValidContent } from './lib/schema.mjs';
 import { renderActivities, writeActivities } from './activities.mjs';
+import { injectMenu, isMenuPage, menuItems, urlPathOf } from './menu.mjs';
 import { lastCommitDate, withLastmods } from './sitemap.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -127,6 +128,14 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
   const activities = renderActivities({ root, view: buildView(c), site: c });
   for (const a of activities) if (files.includes(a.path)) throw new Error(`${a.path}: a source file would be overwritten by an activity page`);
   writeActivities(outDir, activities);
+  // The site menu (site-build/menu.mjs): every public page gets the ☰ drawer listing every public page.
+  const items = menuItems(JSON.parse(readFileSync(join(root, 'content', 'activities.json'), 'utf8')).pages);
+  const menued = [];
+  for (const rel of walk(outDir, outDir, []).filter(isMenuPage)) {
+    const p = join(outDir, rel);
+    writeFileSync(p, injectMenu(readFileSync(p, 'utf8'), items, urlPathOf(rel), rel));
+    menued.push(rel);
+  }
   // sitemap.xml: the URL list as kept in the repo, each <lastmod> from git (site-build/sitemap.mjs).
   const generated = [];
   if (files.includes('sitemap.xml')) {
@@ -134,7 +143,7 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
     writeFileSync(join(outDir, 'sitemap.xml'), withLastmods(sm, TEMPLATES, (f) => lastCommitDate(root, f)));
     generated.push('sitemap.xml');
   }
-  return { outDir, files, activities: activities.map((a) => a.path), generated };
+  return { outDir, files, activities: activities.map((a) => a.path), generated, menued };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

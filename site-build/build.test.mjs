@@ -7,6 +7,7 @@ import { join, relative, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { build, renderPage, productionProblems, isProduction, isInternalFile, TEMPLATES, ROOT } from './build.mjs';
 import { render, escapeHtml } from './lib/template.mjs';
+import { stripMenu } from './menu.mjs';
 
 // THE MIGRATION PROOF. BASE_REF = the last commit whose pages were hand-written HTML (site/2.9.2, 2026-10-18).
 // TEMPLATE_REF = the commit that turned those pages into templates + content/site.json. Both are pinned, so this
@@ -45,7 +46,7 @@ function filesUnder(dir) {
 test('the build of the current tree: every page rendered, the rest copied byte for byte, nothing private shipped', () => {
   const outDir = mkdtempSync(join(tmpdir(), 'attarix-site-'));
   try {
-    const { files, activities, generated } = build({ outDir });
+    const { files, activities, generated, menued } = build({ outDir });
     const out = filesUnder(outDir);
     // The activity pages are rendered from content/activities.json (test/activities.test.mjs), not copied.
     assert.deepEqual(out, [...files, ...activities].sort());
@@ -55,6 +56,11 @@ test('the build of the current tree: every page rendered, the rest copied byte f
     }
     // sitemap.xml is written with its <lastmod> dates from git (site-build/sitemap.mjs, test/audit.test.mjs).
     for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x) && !generated.includes(x))) {
+      if (menued.includes(f)) {
+        // a page carries the site menu (site-build/menu.mjs): without it, it is its source byte for byte
+        assert.equal(stripMenu(readFileSync(join(outDir, f), 'utf8')), readFileSync(join(ROOT, f), 'utf8'), `${f}: more than the menu changed`);
+        continue;
+      }
       assert.ok(readFileSync(join(outDir, f)).equals(readFileSync(join(ROOT, f))), `${f} was not copied byte for byte`);
     }
     assert.ok(readFileSync(join(outDir, 'latest-update.json')).equals(readFileSync(join(ROOT, 'latest-update.json'))), 'the signed update file is byte-identical');

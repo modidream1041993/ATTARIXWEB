@@ -2,11 +2,6 @@
    نفس طريقة الصفحة الرئيسية بالظبط (index.html). */
 (function () {
   'use strict';
-  // The menu closes after a link is chosen (as on the home page).
-  var links = document.querySelector('.nav-links'), btn = document.getElementById('menuBtn');
-  if (links && btn) links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () {
-    links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }); });
-
   var vids = document.querySelectorAll('video.lazy-vid');
   if (!vids.length) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

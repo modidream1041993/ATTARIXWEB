@@ -654,10 +654,6 @@
       document.getElementById('heroTitle').innerHTML = H[m[1]][0];
       document.getElementById('heroSub').textContent = H[m[1]][1];
     }
-    // القائمة تتقفل بعد اختيار رابط
-    var links = document.querySelector('.nav-links'), btn = document.getElementById('menuBtn');
-    if (links && btn) links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){
-      links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = '☰'; }); });
   })();
 </script>
 <script>
