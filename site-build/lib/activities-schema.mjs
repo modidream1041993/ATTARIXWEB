@@ -47,7 +47,7 @@ export function activitiesProblems(c, icons) {
   if (!keys(c, ['version', 'hub', 'cta', 'offline', 'pages'], 'activities', problems)) return problems;
   if (c.version !== 2) problems.push('activities.version: must be 2');
   if (keys(c.hub, ['title', 'description', 'h1', 'sub'], 'hub', problems)) strings(c.hub, ['title', 'description', 'h1', 'sub'], 'hub', problems);
-  const CTA = ['trial', 'whatsapp', 'header', 'endTitle', 'endSub'];
+  const CTA = ['trial', 'whatsapp', 'header', 'offline', 'endTitle', 'endSub'];
   if (keys(c.cta, CTA, 'cta', problems)) strings(c.cta, CTA, 'cta', problems);
   if (keys(c.offline, ['title', 'sub', 'points'], 'offline', problems)) {
     strings(c.offline, ['title', 'sub'], 'offline', problems);

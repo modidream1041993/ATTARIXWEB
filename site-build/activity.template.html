@@ -49,11 +49,12 @@
     <span class="act-ic"><svg aria-hidden="true"><use href="#{{page.icon}}"/></svg></span>
     <h1>{{page.question}}</h1>
     <p class="sub" dir="rtl">{{page.answer}}</p>
+    <p class="act-offline"><svg aria-hidden="true"><use href="#i-wifi-off"/></svg>{{cta.offline}}</p>
     <div class="act-cta">
       <a class="btn btn-cta" href="{{page.dl}}" data-fb-event="Lead"><svg aria-hidden="true"><use href="#i-down"/></svg>{{cta.trial}}</a>
       <a class="btn btn-ghost btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{cta.whatsapp}}</a>
     </div>
-    <p class="act-trust">{{#each hero.trust}}<span><svg aria-hidden="true"><use href="#i-check"/></svg>{{.}}</span>{{/each}}</p>
+    <p class="act-trust">{{#each page.trust}}<span><svg aria-hidden="true"><use href="#i-check"/></svg>{{.}}</span>{{/each}}</p>
   </div>
 </section>
 

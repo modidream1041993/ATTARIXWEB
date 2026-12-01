@@ -70,6 +70,7 @@ export function buildView(content) {
     return {
       ...p,
       monthly: price(p.monthly), monthlyWas: price(p.monthlyWas), yearly: price(p.yearly), yearlyWas: price(p.yearlyWas),
+      waNote: p.waNote ?? '',
       btnWhatsapp: wa,
       btnId: id,
       btnClass: `btn ${p.highlight ? 'btn-cta' : 'btn-ghost'}${wa ? ' btn-wa' : ''}`,

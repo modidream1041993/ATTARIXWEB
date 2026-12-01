@@ -176,6 +176,8 @@
   .plan .tag{position:absolute;top:-13px;inset-inline-start:20px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:.8rem;border-radius:999px;padding:3px 12px}
   .plan h3{font-size:1.35rem;font-weight:900}
   .plan .for{color:var(--muted);margin-top:2px}
+  .plan .wa-note{margin:12px 0 0;text-align:center;font-weight:800;font-size:.95rem}
+  .plan .wa-note a{color:var(--link)}
   .plan ul{list-style:none;margin:14px 0;display:grid;gap:7px;flex:1;align-content:start}
   .plan li{display:flex;gap:8px;align-items:flex-start}
   .plan li::before{content:"";width:18px;height:18px;margin-top:5px;flex-shrink:0;border-radius:50%;
@@ -557,6 +559,9 @@
         <a class="{{btnClass}}"{{#if btnId}} id="{{btnId}}"{{/if}} href="https://wa.me/{{contact.whatsapp}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{button.text}}</a>
 {{else}}
         <a class="{{btnClass}}" href="download.html"{{#if highlight}} data-fb-event="Lead"{{/if}}>{{button.text}}</a>
+{{/if}}
+{{#if waNote}}
+        <p class="wa-note"><a href="https://wa.me/{{contact.whatsapp}}" data-wa-msg="{{contact.waMessage}}">{{waNote}}</a></p>
 {{/if}}
       </div>
 {{/each}}

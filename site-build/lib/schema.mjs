@@ -50,6 +50,8 @@ const plan = obj({
   yearlyWas: int({ nullable: true }),
   yearlyNote: optStr(80),
   priceText: optStr(60),
+  // a WhatsApp line under the button (owner, 2026-12-01: «أعمال» — trying several devices goes through WhatsApp)
+  waNote: str(120, { min: 0, optional: true }),
   button: obj({ text: str(60), action: oneOf(PLAN_ACTIONS) }),
 });
 
@@ -137,7 +139,7 @@ function check(schema, v, path, errors) {
       for (const k of Object.keys(v)) if (!Object.prototype.hasOwnProperty.call(schema.fields, k)) errors.push({ path: path ? `${path}.${k}` : k, message: 'حقل غير معروف' });
       for (const [k, s] of Object.entries(schema.fields)) {
         const p = path ? `${path}.${k}` : k;
-        if (!Object.prototype.hasOwnProperty.call(v, k)) { errors.push({ path: p, message: 'حقل مطلوب ناقص' }); continue; }
+        if (!Object.prototype.hasOwnProperty.call(v, k)) { if (s.optional) continue; errors.push({ path: p, message: 'حقل مطلوب ناقص' }); continue; }
         check(s, v[k], p, errors);
       }
       return;

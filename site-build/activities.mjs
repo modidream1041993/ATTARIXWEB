@@ -119,6 +119,8 @@ export function renderActivities({ root, view, site }) {
       waMsg: waMessageFor(site.contact.waMessage, p.waName),
       ogImage: p.reel ? `${SITE_URL}${p.reel.poster}` : DEFAULT_OG_IMAGE,
       problems: p.problems.map((x) => ({ ...x, badge: badgeOf(x.edition) })),
+      // the offline line (owner, 2026-12-01) is its own line under the answer, so the trust row drops its own
+      trust: site.hero.trust.filter((t) => !/من غير نت/.test(t)),
       rec,
     };
     const others = acts.pages.filter((o) => o.slug !== p.slug).map((o) => ({ slug: o.slug, name: o.name }));

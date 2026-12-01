@@ -140,15 +140,22 @@ test('«أعمال» is available (owner, 2026-12-01): priced from 95e095e, ship
     'الموارد البشرية والرواتب',
     'تشغيل المحل على أكتر من جهاز على شبكة المحل، من غير إنترنت',
     'الجهاز الرئيسي + جهازين — كل جهاز إضافي 299 ج.م شهريًا (2,990 سنويًا)',
-    'تطبيق الموبايل للمتابعة — قريبًا',
   ]);
+  assert.equal(b.waNote, 'عايز تجرّب أكتر من جهاز؟ كلّمنا واتساب.');
+  for (const p of site.plans.items.filter((x) => x.name !== 'أعمال')) assert.equal(p.waNote, '', p.name);
   const home = page('index.html');
   assert.ok(home.includes('2,499 ج/شهر <span class="alt">أو 24,990 ج/سنة (شهرين ببلاش)</span>'), 'home: the price');
   assert.ok(!home.includes('<p class="price">قريبًا</p>'), 'home: no «قريبًا» price');
+  assert.ok(home.includes('<p class="wa-note"><a href="https://wa.me/201090246299" data-wa-msg="'), 'home: the several-devices WhatsApp line');
+  assert.ok(home.includes('عايز تجرّب أكتر من جهاز؟ كلّمنا واتساب.</a></p>'), 'home: its text');
+  // the launch discount names the two plans it covers (owner, 2026-12-01)
+  assert.ok(site.plans.offer.includes('خصم 50% على باقتي كاشير وتاجر'), 'the offer names كاشير and تاجر');
+  assert.equal(b.monthlyWas, null, '«أعمال» shows no discount');
   const text = JSON.stringify(site);
   for (const unbuilt of ['الفروع', 'الفاتورة الإلكترونية', 'السحابة', 'أندرويد']) assert.ok(!text.includes(unbuilt), `site.json: «${unbuilt}»`);
-  // The one «قريبًا» left says so on its own line.
-  assert.deepEqual(text.match(/[^"]*قريبًا[^"]*/g), ['تطبيق الموبايل للمتابعة — قريبًا']);
+  // Nothing on the site promises an unbuilt feature (owner, 2026-12-01): no «قريبًا» in site.json at all.
+  assert.ok(!text.includes('قريبًا'), 'site.json: «قريبًا»');
+  assert.ok(!text.includes('تطبيق الموبايل'), 'site.json: the mobile app');
 });
 
 test('the owner\'s wording rules: no API key, no sync, no IMEI, no FEFO, no distributors on these pages', () => {
@@ -253,6 +260,8 @@ test('activity-page download links carry the page\'s utm_* only when the visitor
     assert.ok(h.includes('<script src="/utm.js"></script>'));
     assert.ok(h.split(`href="${dl(s)}"`).length - 1 >= 5, `${s}: menu, header, hero, package and end`);
     assert.ok(h.includes('ابدأ تجربة 30 يوم ببلاش</a>'), s);
+    assert.ok(h.includes('<p class="act-offline"><svg aria-hidden="true"><use href="#i-wifi-off"/></svg>شغال من غير نت — النت يقطع والبيع ما يقفش.</p>'), `${s}: the offline line near the top`);
+    assert.ok(h.indexOf('class="act-offline"') < h.indexOf('id="problems"'), `${s}: in the hero`);
   }
   assert.ok(page('activities.html').includes(`href="${dl('activities')}"`), 'the hub');
 });
