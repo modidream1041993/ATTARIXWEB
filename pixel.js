@@ -12,7 +12,7 @@
  */
 (function () {
   var PIXEL_ID = '2514163715782781'; // «ATTARIX Website» — حافظة Mad Genius (2026-12-04)
-  var GA4_ID = '';                     // فاضي = GA4 مقفول. يتحط رقم «G-…» الحقيقي بتاع المالك بس — ممنوع أي رقم تخيّلي.
+  var GA4_ID = 'G-CF9QMJPN48';         // GA4 «ATTARIX Website» (حساب modidream53، 2026-12-04). Enhanced measurement: Outbound clicks + File downloads مقفولين عشان مايتكرروش.
 
   /* الكود الرسمي من ميتا — زي ما هو، من غير أي تعديل */
   !function(f,b,e,v,n,t,s)
