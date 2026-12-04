@@ -3,6 +3,14 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.2.1 — 2026-12-04 (branch site/ga4-1.2.1)
+
+### Measurement
+- GA4 switched on: `GA4_ID = 'G-CF9QMJPN48'` (property «ATTARIX Website», stream attarix.net). Enhanced measurement:
+  Outbound clicks and File downloads OFF in the property, so `generate_lead` / `file_download` come only from `track()`.
+- /privacy names Google Analytics and lists exactly what the Pixel records (page, activity page, WhatsApp click,
+  download click — no number, no message); dated 4 December 2026.
+
 ## 1.2.0 — 2026-12-04 (branch site/tracking-2.2a)
 
 ### Measurement (tracking release 2.2A)

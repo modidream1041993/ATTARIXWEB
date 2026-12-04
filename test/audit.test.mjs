@@ -144,7 +144,7 @@ test('#10 nosniff, Referrer-Policy and HSTS (no includeSubDomains, no preload) o
 // ---------- #1 #2 ----------
 test('#1 /privacy: honest about the Pixel, Cloudflare analytics, WhatsApp, what the AI sends, the data on the shop\'s PC', () => {
   const h = built('privacy.html');
-  for (const s of ['آخر تحديث: 26 نوفمبر 2026', 'Meta Pixel', 'Cloudflare Web Analytics', 'الواتساب', 'الصورة اللي إنت اخترتها بس', 'على الجهاز ده بس', 'Anthropic أو OpenAI']) assert.ok(h.includes(s), s);
+  for (const s of ['آخر تحديث: 4 ديسمبر 2026', 'Meta Pixel', 'Google Analytics', 'Cloudflare Web Analytics', 'الواتساب', 'الصورة اللي إنت اخترتها بس', 'على الجهاز ده بس', 'Anthropic أو OpenAI']) assert.ok(h.includes(s), s);
   assert.doesNotMatch(h, /مفتاح|\[/, 'no key wording, no draft brackets');
 });
 
