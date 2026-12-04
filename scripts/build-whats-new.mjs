@@ -157,7 +157,7 @@ const html = `<!doctype html>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt=""
- src="https://www.facebook.com/tr?id=1393800312080250&amp;ev=PageView&amp;noscript=1" /></noscript>
+ src="https://www.facebook.com/tr?id=2514163715782781&amp;ev=PageView&amp;noscript=1" /></noscript>
 
 <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
 
@@ -167,7 +167,7 @@ const html = `<!doctype html>
     <nav class="nav-links">
 ${nav}
     </nav>
-    <a class="btn btn-cta btn-sm" href="download.html" data-fb-event="Lead">{{buttons.headerDownload}}</a>
+    <a class="btn btn-cta btn-sm" href="download.html">{{buttons.headerDownload}}</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
   </div>
 </header>

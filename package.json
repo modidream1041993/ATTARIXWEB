@@ -1,6 +1,6 @@
 {
   "name": "attarix-web-site",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "The ATTARIX marketing site: static pages rendered from content/site.json. No admin code here — the content panel lives on the protected site/admin preview only.",

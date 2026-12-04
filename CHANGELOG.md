@@ -3,6 +3,22 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.2.0 — 2026-12-04 (branch site/tracking-2.2a)
+
+### Measurement (tracking release 2.2A)
+- Meta Pixel switched to the new dataset «ATTARIX Website» `2514163715782781` (Mad Genius portfolio). The old
+  `1393800312080250` (no account of the owner can open it) is gone from every page, including the 8 noscript images.
+- No more `Lead`: it fired on every link to /download (19 links) and again on the installer, so one visitor counted
+  2+ times. All `data-fb-event` attributes are removed.
+- One delegated click listener in `pixel.js`: a click on any `wa.me` link sends `Contact`; a click on the GitHub
+  installer (`.exe`) sends `DownloadClick` (custom). A click is a click — not a sent message, not a finished download.
+- The 9 activity pages carry `<body data-activity="<slug>">` and send `ViewContent` once per load with that slug.
+- GA4 prepared but OFF (`GA4_ID = ''`); one internal `track()` sends each event once to Meta and, when switched on,
+  once to GA4. No personal data in any event (only `page_path` / `content_category`).
+- `whats-new.html` edited by the same two substitutions its generator now makes (no regeneration).
+- `test/tracking.test.mjs`: the built site (old id 0 times, no Lead, one pixel.js per page, activity markers) and
+  `pixel.js` behaviour in a VM (one init, one PageView, one event per click, nothing for navigation, no PII).
+
 ## 1.1.1 — 2026-12-01 (branch site/menu-activities-group)
 
 ### Site menu
