@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/activities.css">
 <script src="/pixel.js"></script>
 </head>
-<body>
+<body data-activity="{{page.slug}}">
 <!--@SPRITE-->
 
 <header>
@@ -36,7 +36,7 @@
       <a href="{{page.dl}}">تحميل</a>
       <a href="/whats-new">ما الجديد</a>
     </nav>
-    <a class="btn btn-cta btn-sm" href="{{page.dl}}" data-fb-event="Lead">{{cta.header}}</a>
+    <a class="btn btn-cta btn-sm" href="{{page.dl}}">{{cta.header}}</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -51,7 +51,7 @@
     <p class="sub" dir="rtl">{{page.answer}}</p>
     <p class="act-offline"><svg aria-hidden="true"><use href="#i-wifi-off"/></svg>{{cta.offline}}</p>
     <div class="act-cta">
-      <a class="btn btn-cta" href="{{page.dl}}" data-fb-event="Lead"><svg aria-hidden="true"><use href="#i-down"/></svg>{{cta.trial}}</a>
+      <a class="btn btn-cta" href="{{page.dl}}"><svg aria-hidden="true"><use href="#i-down"/></svg>{{cta.trial}}</a>
       <a class="btn btn-ghost btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{cta.whatsapp}}</a>
     </div>
     <p class="act-trust">{{#each page.trust}}<span><svg aria-hidden="true"><use href="#i-check"/></svg>{{.}}</span>{{/each}}</p>
@@ -114,7 +114,7 @@
 {{#if page.rec.btnWhatsapp}}
       <a class="btn btn-cta btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{cta.whatsapp}}</a>
 {{else}}
-      <a class="btn btn-cta" href="{{page.dl}}" data-fb-event="Lead">{{cta.trial}}</a>
+      <a class="btn btn-cta" href="{{page.dl}}">{{cta.trial}}</a>
 {{/if}}
     </div>
 {{#if plans.note}}
@@ -142,7 +142,7 @@
     <h2>{{cta.endTitle}}</h2>
     <p>{{cta.endSub}}</p>
     <div class="act-cta">
-      <a class="btn btn-cta" href="{{page.dl}}" data-fb-event="Lead"><svg aria-hidden="true"><use href="#i-down"/></svg>{{cta.trial}}</a>
+      <a class="btn btn-cta" href="{{page.dl}}"><svg aria-hidden="true"><use href="#i-down"/></svg>{{cta.trial}}</a>
       <a class="btn btn-ghost btn-wa" data-wa-msg="{{page.waMsg}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>{{cta.whatsapp}}</a>
     </div>
     <p class="act-more">أنشطة تانية:{{#each others}} <a href="/activities/{{slug}}">{{name}}</a>{{/each}}</p>
