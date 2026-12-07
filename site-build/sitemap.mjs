@@ -7,6 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { guideSourcesFor } from './guide.mjs';
 
 const ACTIVITY_SOURCES = ['content/activities.json', 'content/site.json', 'site-build/activities.mjs', 'index.html'];
 
@@ -15,6 +16,8 @@ export function sourcesFor(urlPath, templates) {
   const p = urlPath.replace(/\/+$/, '') || '/';
   if (p === '/activities') return [...ACTIVITY_SOURCES, 'site-build/activities-hub.template.html'];
   if (p.startsWith('/activities/')) return [...ACTIVITY_SOURCES, 'site-build/activity.template.html'];
+  const guide = guideSourcesFor(p);
+  if (guide) return guide;
   const file = p === '/' ? 'index.html' : `${p.slice(1)}.html`;
   return templates.includes(file) ? [file, 'content/site.json'] : [file];
 }

@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { render } from './lib/template.mjs';
 import { assertValidContent } from './lib/schema.mjs';
 import { renderActivities, writeActivities } from './activities.mjs';
+import { readManual, renderGuide } from './guide.mjs';
 import { injectMenu, isMenuPage, menuItems, urlPathOf } from './menu.mjs';
 import { lastCommitDate, withLastmods } from './sitemap.mjs';
 
@@ -26,7 +27,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Files rendered from content. Everything else is copied unchanged.
 export const TEMPLATES = [
   'index.html', 'download.html', 'about.html', 'products.html', 'product.html', 'whats-new.html',
-  'ATTARIX-GUIDE.html', 'site.js', '404.html', 'privacy.html', 'terms.html',
+  'site.js', '404.html', 'privacy.html', 'terms.html',
 ];
 
 // Top-level names that are not part of the public site.
@@ -128,8 +129,12 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
   const activities = renderActivities({ root, view: buildView(c), site: c });
   for (const a of activities) if (files.includes(a.path)) throw new Error(`${a.path}: a source file would be overwritten by an activity page`);
   writeActivities(outDir, activities);
+  // The user guide (/ATTARIX-GUIDE and /guide/<chapter>): the app's built-in manual, from content/manual (site-build/guide.mjs).
+  const guide = renderGuide({ root, view: buildView(c) });
+  for (const g of guide) if (files.includes(g.path)) throw new Error(`${g.path}: a source file would be overwritten by a guide page`);
+  writeActivities(outDir, guide);
   // The site menu (site-build/menu.mjs): every public page gets the ☰ drawer listing every public page.
-  const items = menuItems(JSON.parse(readFileSync(join(root, 'content', 'activities.json'), 'utf8')).pages);
+  const items = menuItems(JSON.parse(readFileSync(join(root, 'content', 'activities.json'), 'utf8')).pages, readManual(root).chapters);
   const menued = [];
   for (const rel of walk(outDir, outDir, []).filter(isMenuPage)) {
     const p = join(outDir, rel);
@@ -143,7 +148,7 @@ export function build({ root = ROOT, outDir = join(root, 'dist'), content, env =
     writeFileSync(join(outDir, 'sitemap.xml'), withLastmods(sm, TEMPLATES, (f) => lastCommitDate(root, f)));
     generated.push('sitemap.xml');
   }
-  return { outDir, files, activities: activities.map((a) => a.path), generated, menued };
+  return { outDir, files, activities: activities.map((a) => a.path), guide: guide.map((g) => g.path), generated, menued };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

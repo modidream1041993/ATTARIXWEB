@@ -1,0 +1,77 @@
+/* The user guide (/ATTARIX-GUIDE and /guide/<chapter>): the look of the hand-written guide it replaces (site 1.4.0),
+   one cached file for every chapter page. */
+:root{
+  --blue:#0B5590; --blue2:#1672A5; --ink:#111827; --muted:#5b6472;
+  --bg:#f7f9fc; --card:#ffffff; --line:#e5eaf2; --gold:#A85A0A; --ok:#047857;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:15.5px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* cover */
+.cover{background:linear-gradient(150deg,#083F6B,#0B5590 55%,#1672A5);color:#fff;padding:46px 0 40px;text-align:center}
+.cover .mark{width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid rgba(255,255,255,.3);
+  display:grid;place-items:center;margin:0 auto 16px}
+.cover h1{font-size:2.1rem;font-weight:900;line-height:1.45}
+.cover p{color:#fff;opacity:.92;margin-top:8px;font-size:1.05rem}
+.cover .crumb{margin:0 0 4px;font-size:.95rem}
+.cover .crumb a{color:#fff;opacity:.9;border-bottom:1px solid rgba(255,255,255,.45)}
+.cover .meta{margin-top:14px;font-size:.85rem;opacity:.8}
+@media(max-width:640px){.cover h1{font-size:1.6rem}}
+
+/* the index: the manual's parts and their chapters */
+.intro,.part,.chapter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 28px;margin:18px 0}
+ol.chapters{list-style:none;padding-inline-start:0;columns:2;column-gap:34px}
+ol.chapters li{margin:4px 0;font-weight:600;break-inside:avoid}
+@media(max-width:640px){ol.chapters{columns:1}}
+
+/* A table wider than the screen scrolls inside its own box, never the whole page sideways (2026-12-01). On a wide
+   screen the box changes nothing. */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}.tw>table{margin:0}
+@media(max-width:640px){.tw th,.tw td{padding:7px 7px}.intro,.part,.chapter{padding:18px 16px}}
+
+/* a chapter */
+h2.sec{font-size:1.3rem;font-weight:900;color:var(--blue);margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line);line-height:1.6}
+.part h2.sec,.chapter>h2.sec:first-child{margin-top:0}
+h3{font-size:1.08rem;font-weight:800;margin:18px 0 6px;color:#1f2937}
+h4{font-size:1rem;font-weight:800;margin:14px 0 4px;color:#1f2937}
+p{margin:8px 0}
+p, li{color:#374151}
+ul,ol{padding-inline-start:22px;margin:6px 0}
+li{margin:4px 0}
+li>ul,li>ol{margin:2px 0}
+b{font-weight:800;color:#1f2937}
+code{background:#eef2f7;border-radius:5px;padding:0 6px;font-family:Consolas,monospace;font-size:.9em}
+hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+pre{background:#f3f6fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;
+  font-family:'Cairo',system-ui,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.tip{background:#EAF3FB;border:1px solid #BCD8EE;border-inline-start:4px solid var(--blue);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:.97rem}
+.tip p{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+th{background:#EAF3FB;color:#083F6B;font-weight:800;text-align:right;padding:9px 12px;border:1px solid var(--line)}
+td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fafcff}
+
+/* previous / index / next */
+.pager{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.pager a{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;line-height:1.6}
+.pager a span{display:block;font-size:.8rem;font-weight:700;color:var(--muted)}
+.pager .up{flex:0 1 140px;text-align:center}
+.pager .next{text-align:left}
+
+.print-btn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:50;background:var(--blue);color:#fff;border:0;
+  border-radius:12px;padding:12px 22px;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;
+  box-shadow:0 8px 24px rgba(11,85,144,.30)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 20px 90px}
+
+@media print{
+  .tw{overflow:visible}
+  body{background:#fff;font-size:12.5px}
+  .print-btn,.pager{display:none}
+  .cover{padding:24px 0;background:#fff;color:#000}
+  .cover .crumb a{color:#000}
+  .intro,.part,.chapter{border:0;padding:0}
+  a{color:inherit}
+}
