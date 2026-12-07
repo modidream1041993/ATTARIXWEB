@@ -14,6 +14,7 @@ import vm from 'node:vm';
 import { build, ROOT } from '../site-build/build.mjs';
 import { activitiesProblems } from '../site-build/lib/activities-schema.mjs';
 import { readSprite, waMessageFor } from '../site-build/activities.mjs';
+import { stripMenu } from '../site-build/menu.mjs';
 
 // The commit this branch started from (main, the 3.2.1 site). The files the owner forbade touching are compared to it.
 const BASE = '7384465';
@@ -151,7 +152,11 @@ test('«أعمال» is available (owner, 2026-12-01): priced from 95e095e, ship
   // the launch discount names the two plans it covers (owner, 2026-12-01)
   assert.ok(site.plans.offer.includes('خصم 50% على باقتي كاشير وتاجر'), 'the offer names كاشير and تاجر');
   assert.equal(b.monthlyWas, null, '«أعمال» shows no discount');
-  const text = JSON.stringify(site);
+  // The ONE exception (owner, 2026-12-07): the Android pilot is built, so the home page's phone question may say
+  // «قريبًا على أندرويد». Everything else in site.json keeps the rule.
+  const PHONE_Q = 'فيه نسخة موبايل؟';
+  assert.ok(site.faq.some((f) => f.q === PHONE_Q), 'the phone question');
+  const text = JSON.stringify({ ...site, faq: site.faq.filter((f) => f.q !== PHONE_Q) });
   for (const unbuilt of ['الفروع', 'الفاتورة الإلكترونية', 'السحابة', 'أندرويد']) assert.ok(!text.includes(unbuilt), `site.json: «${unbuilt}»`);
   // Nothing on the site promises an unbuilt feature (owner, 2026-12-01): no «قريبًا» in site.json at all.
   assert.ok(!text.includes('قريبًا'), 'site.json: «قريبًا»');
@@ -160,7 +165,8 @@ test('«أعمال» is available (owner, 2026-12-01): priced from 95e095e, ship
 
 test('the owner\'s wording rules: no API key, no sync, no IMEI, no FEFO, no distributors on these pages', () => {
   for (const p of ['activities.html', ...SLUGS.map((s) => `activities/${s}.html`)]) {
-    const text = page(p).replace(/<script[\s\S]*?<\/script>/g, '');
+    // The page's own words: the site menu (injected on every page) carries «على الموبايل (قريبًا)» since 1.3.0.
+    const text = stripMenu(page(p)).replace(/<script[\s\S]*?<\/script>/g, '');
     for (const word of ['مفتاح', 'API', 'مزامنة', 'IMEI', 'الموزّعين', 'الموزعين', 'كرتونة 24', 'اطلب 24', 'قريبًا', 'الفروع']) assert.ok(!text.includes(word), `${p}: «${word}»`);
   }
   const ph = acts.pages.find((p) => p.slug === 'pharmacy');

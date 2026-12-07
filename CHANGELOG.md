@@ -3,6 +3,46 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.3.0 — 2026-12-07 (branch site/1.3.0)
+
+The home page brought up to the app as it is: desktop 3.2.1 and the Android pilot 3.2.2. Owner-approved inventory,
+plan and wording (2026-12-07). The desktop version shown stays 3.2.1; «ما الجديد» was already complete.
+
+### Home page
+- New section «ATTARIX على الموبايل — قريبًا» (`#android`), after the technician visits: what the pilot does (camera
+  barcode in sale, purchases and stocktake; scan once + quantity box; stocktake by camera; phone layout; activation by
+  code; backup to a file), that it runs on the phone with no internet, the pilot line, and a WhatsApp button with its
+  own message. NO APK link or file; no Bluetooth printing, no automatic updates, no phone–desktop link, no price; not on
+  the plan cards. The owner set aside the 2026-12-01 «no قريبًا» rule for this section only: the pilot is built.
+  The phone frame shows the sale screen with its cart bar; under it a row of three — the quantity box after a scan,
+  the compact cart lines, a stocktake with counts entered (a side-scrolling row on a phone). The activation screen is
+  not on the site. The floating WhatsApp button fades out while the section is on screen (it sat over the phone frame
+  at 390 px; the section has its own WhatsApp button) and comes back after it.
+- «وجوّه البرنامج كمان»: five new tiles — direct thermal printing (drawer and cut «لو الطابعة بتدعم ده»), price labels
+  40×30 / 50×25 / A4, the setup wizard + Excel template, cancelled invoices hidden behind «إظهار الملغاة», dark mode —
+  and three screenshots under them (dark mode, the cancelled-invoices pill, the 40×30 label dialog).
+- The technician-visits section shows the day schedule (screenshot).
+- The sale screen screenshot (also the share image) replaced by a 3.2.1 shot with a cart (`images/sale-screen.*`, same
+  names; 889×626 now).
+- FAQ: the update answer adds «الجهاز الرئيسي يتحدّث الأول»; new question «فيه نسخة موبايل؟».
+
+### Menu
+- «على الموبايل (قريبًا)» → `/#android`, after «ما الجديد».
+
+### Screenshots
+- Real 3.2.1 interface on the demo shop «الأمل للتجارة» (fictional), captured from the release bundle; the phone shot is
+  the release-signed pilot APK (sha256 1466bbc6…6b2b) on the Android emulator (412 dp, the general demo data) — no
+  debug build. The status bar and gesture bar are cropped off.
+
+### Tests
+- `test/android.test.mjs`: no `.apk` file or link anywhere in the built site; the section's «قريبًا», no-internet line
+  and WhatsApp message; none of the four excluded topics in the section or the phone answer; Android not on the plans;
+  the desktop version still 3.2.1; the section's four images exactly, and no activation image anywhere; the floating
+  button's fade.
+- `activities.test.mjs`: site.json may say «قريبًا»/«أندرويد» in the phone question only; the activity pages' wording
+  check reads the page without the injected menu. `menu.test.mjs`: the new entry. `schema.test.mjs`: the FAQ count is
+  computed, not fixed at 5.
+
 ## 1.2.1 — 2026-12-04 (branch site/ga4-1.2.1)
 
 ### Measurement

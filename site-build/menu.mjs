@@ -32,6 +32,7 @@ export function menuItems(activityPages) {
     { href: '/#plans', text: 'الأسعار' },
     { href: '/download', text: 'تحميل البرنامج' },
     { href: '/whats-new', text: 'ما الجديد' },
+    { href: '/#android', text: 'على الموبايل (قريبًا)' },
     { href: '/products', text: 'المنتجات' },
     { href: '/ATTARIX-GUIDE', text: 'دليل الاستخدام' },
     { href: '/about', text: 'عنّا' },

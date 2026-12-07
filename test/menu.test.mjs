@@ -78,7 +78,7 @@ test('the current page is marked, and only it', () => {
 test('the page names are the site\'s own, the nine activities from activities.json', () => {
   const acts = JSON.parse(readFileSync(join(ROOT, 'content', 'activities.json'), 'utf8')).pages;
   const items = menuItems(acts);
-  assert.deepEqual(items.map((i) => i.text), ['الرئيسية', 'الأنشطة', 'الأسعار', 'تحميل البرنامج', 'ما الجديد', 'المنتجات', 'دليل الاستخدام', 'عنّا', 'Mad Genius', 'الخصوصية', 'الشروط']);
+  assert.deepEqual(items.map((i) => i.text), ['الرئيسية', 'الأنشطة', 'الأسعار', 'تحميل البرنامج', 'ما الجديد', 'على الموبايل (قريبًا)', 'المنتجات', 'دليل الاستخدام', 'عنّا', 'Mad Genius', 'الخصوصية', 'الشروط']);
   assert.deepEqual(items[1].children.map((c) => c.text), acts.map((p) => p.name));
   assert.equal(items[1].children.length, 9);
 });

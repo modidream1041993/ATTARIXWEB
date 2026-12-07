@@ -17,3 +17,7 @@
 *.ico binary
 *.mp4 binary
 *.webp binary
+
+# The developer page is pinned byte-for-byte by test/madgenius.test.mjs (the owner's file, sha256 e455bc0c...).
+# A CRLF checkout changed its bytes on Windows and failed that test; the committed file was LF all along.
+madgenius.html text eol=lf
