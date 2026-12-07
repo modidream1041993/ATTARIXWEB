@@ -3,6 +3,18 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.3.1 — 2026-12-07 (branch site/1.3.1)
+
+Android works, so the pilot is offered for trial instead of «قريبًا» (owner, 2026-12-07). Everything else stays as
+in 1.3.0: no APK link or file, no Bluetooth printing, no automatic updates, no phone–desktop link, no Android price.
+
+- Home page, `#android`: the badge «قريبًا» → «متاح للتجربة»; the pilot line «لسه في مرحلة تجربة مع عدد محدود من
+  المحلات.» → «متاح دلوقتي للتجربة على محلات محدودة — كلّمنا واتساب وهنبعتلك النسخة وكود تجربة 30 يوم.»
+- Menu: «على الموبايل (قريبًا)» → «على الموبايل (متاح للتجربة)».
+- FAQ «فيه نسخة موبايل؟»: «أيوه، على أندرويد 8 وأحدث، وشغالة من غير نت. متاح للتجربة — كلّمنا واتساب.»
+- Tests: the section's badge and pilot line, the menu entry, and no «قريبًا» anywhere in site.json (the phone
+  question's exception is gone).
+
 ## 1.3.0 — 2026-12-07 (branch site/1.3.0)
 
 The home page brought up to the app as it is: desktop 3.2.1 and the Android pilot 3.2.2. Owner-approved inventory,
