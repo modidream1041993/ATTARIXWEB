@@ -1,7 +1,9 @@
-// Site 1.3.0 (owner, 2026-12-07): the Android pilot is shown on the home page as «قريبًا» — what it does, that it
+// Site 1.3.0 (owner, 2026-12-07): the Android pilot is shown on the home page — what it does, that it
 // works on the phone with no internet, and a WhatsApp button for shops that want to try it. The owner's rules:
 // NO APK link and NO APK file on the site; no Bluetooth printing, no automatic updates on Android, no linking the
 // phone with the desktop, no Android price. Android is not on the plan cards.
+// Site 1.3.1 (owner, 2026-12-07): Android works, so «قريبًا» became «متاح للتجربة» — the badge, the menu, the pilot
+// line (a 30-day trial code on WhatsApp) and the phone question.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -40,9 +42,11 @@ test('no APK file and no link to one anywhere in the built site', () => {
   }
 });
 
-test('the Android section says «قريبًا», works with no internet, and asks on WhatsApp with its own message', () => {
+test('the Android section says «متاح للتجربة», works with no internet, and asks on WhatsApp with its own message', () => {
   const s = section();
-  assert.match(s, /قريبًا/);
+  assert.match(s, /<span class="soon">متاح للتجربة<\/span>/);
+  assert.doesNotMatch(s, /قريبًا/);
+  assert.match(visible(s), /متاح دلوقتي للتجربة على محلات محدودة — كلّمنا واتساب وهنبعتلك النسخة وكود تجربة 30 يوم\./);
   assert.match(visible(s), /من غير إنترنت/);
   assert.match(s, /href="https:\/\/wa\.me\/201090246299"/);
   assert.match(s, /data-wa-msg="عايز أجرّب ATTARIX على الموبايل"/);

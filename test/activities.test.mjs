@@ -152,20 +152,21 @@ test('«أعمال» is available (owner, 2026-12-01): priced from 95e095e, ship
   // the launch discount names the two plans it covers (owner, 2026-12-01)
   assert.ok(site.plans.offer.includes('خصم 50% على باقتي كاشير وتاجر'), 'the offer names كاشير and تاجر');
   assert.equal(b.monthlyWas, null, '«أعمال» shows no discount');
-  // The ONE exception (owner, 2026-12-07): the Android pilot is built, so the home page's phone question may say
-  // «قريبًا على أندرويد». Everything else in site.json keeps the rule.
+  // The ONE exception (owner, 2026-12-07): the Android pilot is built, so the home page's phone question may name
+  // «أندرويد» (1.3.1: «متاح للتجربة»). Everything else in site.json keeps the rule.
   const PHONE_Q = 'فيه نسخة موبايل؟';
   assert.ok(site.faq.some((f) => f.q === PHONE_Q), 'the phone question');
   const text = JSON.stringify({ ...site, faq: site.faq.filter((f) => f.q !== PHONE_Q) });
   for (const unbuilt of ['الفروع', 'الفاتورة الإلكترونية', 'السحابة', 'أندرويد']) assert.ok(!text.includes(unbuilt), `site.json: «${unbuilt}»`);
-  // Nothing on the site promises an unbuilt feature (owner, 2026-12-01): no «قريبًا» in site.json at all.
-  assert.ok(!text.includes('قريبًا'), 'site.json: «قريبًا»');
+  // Nothing on the site promises an unbuilt feature (owner, 2026-12-01): no «قريبًا» in site.json at all —
+  // the phone question included, since 1.3.1.
+  assert.ok(!JSON.stringify(site).includes('قريبًا'), 'site.json: «قريبًا»');
   assert.ok(!text.includes('تطبيق الموبايل'), 'site.json: the mobile app');
 });
 
 test('the owner\'s wording rules: no API key, no sync, no IMEI, no FEFO, no distributors on these pages', () => {
   for (const p of ['activities.html', ...SLUGS.map((s) => `activities/${s}.html`)]) {
-    // The page's own words: the site menu (injected on every page) carries «على الموبايل (قريبًا)» since 1.3.0.
+    // The page's own words: the site menu (injected on every page) is checked in menu.test.mjs.
     const text = stripMenu(page(p)).replace(/<script[\s\S]*?<\/script>/g, '');
     for (const word of ['مفتاح', 'API', 'مزامنة', 'IMEI', 'الموزّعين', 'الموزعين', 'كرتونة 24', 'اطلب 24', 'قريبًا', 'الفروع']) assert.ok(!text.includes(word), `${p}: «${word}»`);
   }
