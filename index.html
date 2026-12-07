@@ -189,6 +189,19 @@
   .phones{display:flex;gap:14px;justify-content:center}
   .phone{margin:0;width:100%;max-width:250px;border:10px solid #10233a;border-radius:34px;overflow:hidden;background:#10233a;box-shadow:0 22px 50px rgba(11,85,144,.22)}
   .phone img{display:block;width:100%;height:auto;border-radius:24px}
+  @media(max-width:560px){.phones .phone{max-width:220px}}
+  .phone-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;justify-items:center}
+  .phone-fig{margin:0;width:100%;max-width:220px;text-align:center}
+  .phone-fig .phone{max-width:none;border-width:8px;border-radius:28px}
+  .phone-fig .phone img{border-radius:20px}
+  .phone-fig figcaption{margin-top:12px;font-weight:700;line-height:1.6}
+  @media(max-width:560px){
+    .phone-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;justify-items:normal;padding-bottom:8px}
+    .phone-fig{flex:0 0 62%;scroll-snap-align:center}
+  }
+  /* The floating WhatsApp button steps aside while the Android section, which has its own button, is on screen. */
+  .wa{transition:transform .2s,opacity .2s}
+  .wa.wa-off{opacity:0;pointer-events:none;transform:scale(.7)}
 
   /* الأسعار — النص كما اعتُمد */
   .offer{display:inline-block;background:var(--tint-accent);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:999px;padding:6px 16px;font-weight:800;font-size:.95rem}
@@ -507,8 +520,13 @@
         </div>
       </div>
       <div class="phones rv">
-        <figure class="phone"><img src="images/android/activation.webp" width="720" height="1480" loading="lazy" decoding="async" alt="ATTARIX على أندرويد: شاشة التفعيل بكود الجهاز"></figure>
+        <figure class="phone"><img src="images/android/sale-cart.webp" width="720" height="1459" loading="lazy" decoding="async" alt="ATTARIX على أندرويد: شاشة البيع بالأصناف، وتحتها شريط السلة: 4 أصناف بـ 397.00"></figure>
       </div>
+    </div>
+    <div class="phone-row rv">
+      <figure class="phone-fig"><div class="phone"><img src="images/android/scan-quantity.webp" width="720" height="1459" loading="lazy" decoding="async" alt="خانة الكمية بعد مسح باركود شاي 22: الكمية 3"></div><figcaption>امسح الصنف مرة واحدة واكتب الكمية</figcaption></figure>
+      <figure class="phone-fig"><div class="phone"><img src="images/android/cart-lines.webp" width="720" height="1459" loading="lazy" decoding="async" alt="السلة: كل صنف بسعر القطعة والكمية والإجمالي"></div><figcaption>الأصناف والسعر والإجمالي في سطرين</figcaption></figure>
+      <figure class="phone-fig"><div class="phone"><img src="images/android/stocktake.webp" width="720" height="1459" loading="lazy" decoding="async" alt="جرد المخزون: الكمية الحالية والمعدودة والفرق لكل صنف"></div><figcaption>الجرد: المعدود والفرق قدامك</figcaption></figure>
     </div>
   </div>
 </section>
@@ -765,6 +783,17 @@
     });
   }, { rootMargin: '200px 0px', threshold: 0.35 });
   vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+<script>
+/* The floating WhatsApp button would sit over the phone shots on a phone: it steps aside while the Android section,
+   which carries its own WhatsApp button, is on screen. */
+(function () {
+  var sec = document.getElementById('android'), fab = document.getElementById('floatWa');
+  if (!sec || !fab || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { fab.classList.toggle('wa-off', e.isIntersecting); });
+  }, { threshold: 0 }).observe(sec);
 })();
 </script>
 <script src="site.js"></script>

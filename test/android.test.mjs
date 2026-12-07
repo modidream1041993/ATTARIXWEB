@@ -70,3 +70,24 @@ test('Android is not on the plan cards', () => {
 test('the desktop version shown stays 3.2.1', () => {
   assert.match(built('index.html'), /آخر نسخة: <b>3\.2\.1<\/b>/);
 });
+
+test('the section shows the four phone shots, and the activation screen is nowhere on the site', () => {
+  const s = section();
+  const imgs = [...s.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(imgs, [
+    'images/android/sale-cart.webp',
+    'images/android/scan-quantity.webp',
+    'images/android/cart-lines.webp',
+    'images/android/stocktake.webp',
+  ]);
+  const all = files(out);
+  for (const img of imgs) assert.ok(all.includes(img), img);
+  assert.deepEqual(all.filter((f) => /activation/i.test(f)), []);
+  assert.doesNotMatch(built('index.html'), /activation\.webp/);
+});
+
+test('the floating WhatsApp button steps aside while the Android section is on screen', () => {
+  const html = built('index.html');
+  assert.match(html, /\.wa\.wa-off\{opacity:0;pointer-events:none/);
+  assert.match(html, /getElementById\('android'\)[\s\S]*?getElementById\('floatWa'\)[\s\S]*?classList\.toggle\('wa-off', e\.isIntersecting\)/);
+});
