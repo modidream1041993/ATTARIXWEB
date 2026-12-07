@@ -24,8 +24,10 @@ export function urlPathOf(rel) {
   return '/' + rel.replace(/\.html$/, '');
 }
 
-/** The menu: the site's own page names (header, footer, activity pages), in the order the owner gave. */
-export function menuItems(activityPages) {
+/** The menu: the site's own page names (header, footer, activity pages), in the order the owner gave. The guide's
+ *  chapters (site 1.4.0) are a group under «دليل الاستخدام», as the activity pages are under «الأنشطة» — every
+ *  public page one tap from any other. */
+export function menuItems(activityPages, guideChapters = []) {
   return [
     { href: '/', text: 'الرئيسية' },
     { href: '/activities', text: 'الأنشطة', groupLabel: 'صفحات الأنشطة', children: activityPages.map((p) => ({ href: `/activities/${p.slug}`, text: p.name })) },
@@ -34,7 +36,7 @@ export function menuItems(activityPages) {
     { href: '/whats-new', text: 'ما الجديد' },
     { href: '/#android', text: 'على الموبايل (متاح للتجربة)' },
     { href: '/products', text: 'المنتجات' },
-    { href: '/ATTARIX-GUIDE', text: 'دليل الاستخدام' },
+    { href: '/ATTARIX-GUIDE', text: 'دليل الاستخدام', ...(guideChapters.length ? { groupLabel: 'فصول الدليل', children: guideChapters.map((c) => ({ href: `/guide/${c.slug}`, text: c.name })) } : {}) },
     { href: '/about', text: 'عنّا' },
     { href: '/madgenius', text: 'Mad Genius', ltr: true },
     { href: '/privacy', text: 'الخصوصية', divider: true },

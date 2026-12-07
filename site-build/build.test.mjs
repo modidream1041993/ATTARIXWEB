@@ -46,16 +46,17 @@ function filesUnder(dir) {
 test('the build of the current tree: every page rendered, the rest copied byte for byte, nothing private shipped', () => {
   const outDir = mkdtempSync(join(tmpdir(), 'attarix-site-'));
   try {
-    const { files, activities, generated, menued } = build({ outDir });
+    const { files, activities, guide, generated, menued } = build({ outDir });
     const out = filesUnder(outDir);
-    // The activity pages are rendered from content/activities.json (test/activities.test.mjs), not copied.
-    assert.deepEqual(out, [...files, ...activities].sort());
+    // The activity pages are rendered from content/activities.json (test/activities.test.mjs), the guide from
+    // content/manual (test/guide.test.mjs) — not copied.
+    assert.deepEqual(out, [...files, ...activities, ...guide].sort());
     for (const t of TEMPLATES) {
       const page = readFileSync(join(outDir, t), 'utf8');
       assert.ok(!page.includes('{{'), `${t}: placeholder left`);
     }
     // sitemap.xml is written with its <lastmod> dates from git (site-build/sitemap.mjs, test/audit.test.mjs).
-    for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x) && !generated.includes(x))) {
+    for (const f of out.filter((x) => !TEMPLATES.includes(x) && !activities.includes(x) && !guide.includes(x) && !generated.includes(x))) {
       if (menued.includes(f)) {
         // a page carries the site menu (site-build/menu.mjs): without it, it is its source byte for byte
         assert.equal(stripMenu(readFileSync(join(outDir, f), 'utf8')), readFileSync(join(ROOT, f), 'utf8'), `${f}: more than the menu changed`);

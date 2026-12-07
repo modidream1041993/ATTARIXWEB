@@ -3,6 +3,30 @@
 The site's own version (package.json). Not shown on the site. The app's version is separate (the home page's
 «آخر نسخة» line and the download page).
 
+## 1.4.0 — 2026-12-07 (branch site/1.4.0)
+
+The user guide rewritten from the app's own built-in manual (owner-approved plan, 2026-12-07). It replaces the
+hand-written guide, which still said «الإصدار 2.2.0» and had not changed in content since.
+
+- **Source:** the manual («؟» in the app, accounting-app `docs/manual`) at tag **v3.2.1** — the desktop version the site
+  offers — copied into `content/manual/` by `scripts/import-manual.mjs <app repo> <tag>`, which records the tag and
+  commit in `content/manual/source.json`. Every chapter except the developer's notes (`_ملاحظات-للمطور-نواقص.md`). Text
+  only: the manual's 106 `[SCREENSHOT: …]` placeholders are dropped, as the app drops them. `content/` is never published.
+- **Pages:** `/ATTARIX-GUIDE` is the index — the manual's own «الفهرس», its nine parts and the extra guides, without the
+  writing-status marks — and every chapter is its own page at `/guide/<chapter>` (42 pages, ASCII addresses), with
+  previous / index / next and a print button. The old address and `/guide` keep working; the old page's `#g1`…`#g16`
+  anchors now land on the index.
+- **Rendering** (`site-build/guide.mjs`, at build time): the app's markdownLite rules, plus what that one drops — a fenced
+  block stays a block, an indented item is a sub-list, consecutive «>» lines are one note, *x* is emphasis. A chapter with
+  no address, a link to a page that does not exist, or a chapter missing from the index fails the build. Styles in
+  `guide.css` (the old guide's look; tables scroll inside their own box on a phone).
+- **Menu:** «دليل الاستخدام» is a group with its chapters under it, closed by default, like «الأنشطة» — every public page
+  one tap from any other. **Sitemap:** the 42 chapter addresses.
+- **Tests** (`test/guide.test.mjs`): every letter and digit of each chapter page equals its chapter's, in order; the index
+  lists every chapter once in the manual's order; every guide link resolves; no image, no APK, no Android; the sitemap and
+  the menu carry every chapter; the phone-width rules kept from 1.1.0.
+- **Each app release:** `node scripts/import-manual.mjs ../accounting-app vX.Y.Z`, then build and test, on a `site/…` branch.
+
 ## 1.3.1 — 2026-12-07 (branch site/1.3.1)
 
 Android works, so the pilot is offered for trial instead of «قريبًا» (owner, 2026-12-07). Everything else stays as

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{page.docTitle}}</title>
+<link rel="canonical" href="{{page.url}}" />
+<meta name="description" content="{{page.description}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{page.url}}" />
+<meta property="og:title" content="{{page.docTitle}}" />
+<meta property="og:description" content="{{page.description}}" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:image" content="https://attarix.net/images/sale-screen.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/{{brand.square32}}" type="image/png" sizes="32x32" />
+<link rel="icon" href="/{{brand.square64}}" type="image/png" sizes="64x64" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide.css">
+<!-- Meta Pixel -->
+<script src="/pixel.js"></script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+ src="https://www.facebook.com/tr?id=2514163715782781&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+<div class="cover">
+  <div class="wrap">
+    <a class="mark" href="/ATTARIX-GUIDE" aria-label="دليل الاستخدام"><img src="/{{brand.markH108}}" alt="" width="46" height="39"></a>
+    {{#if page.isIndex}}
+    <h1 dir="rtl">{{page.title}}</h1>
+    <p dir="rtl">هو نفسه الدليل اللي جوّه البرنامج («؟») — فصل فصل.</p>
+    {{else}}
+    <p class="crumb" dir="rtl"><a href="/ATTARIX-GUIDE">دليل استخدام ATTARIX</a></p>
+    <h1 dir="rtl">{{page.title}}</h1>
+    {{/if}}
+    <p class="meta" dir="rtl">الإصدار {{page.version}} — للدعم الفني: واتساب {{contact.phoneDisplay}} ({{contact.ownerName}})</p>
+  </div>
+</div>
+
+<main class="wrap">
+<!--@BODY-->
+{{#if page.isChapter}}
+<nav class="pager" aria-label="الفصول">
+  {{#if page.prev}}
+  <a class="prev" href="{{page.prev}}" dir="rtl"><span>السابق</span>{{page.prevTitle}}</a>
+  {{/if}}
+  <a class="up" href="/ATTARIX-GUIDE" dir="rtl"><span>كل الفصول</span>الفهرس</a>
+  {{#if page.next}}
+  <a class="next" href="{{page.next}}" dir="rtl"><span>التالي</span>{{page.nextTitle}}</a>
+  {{/if}}
+</nav>
+{{/if}}
+</main>
+
+<button class="print-btn" onclick="window.print()">🖨 طباعة / حفظ PDF</button>
+
+<footer>
+  ATTARIX — دليل الاستخدام · الإصدار {{page.version}} · © 2026 · الدعم: {{contact.phoneDisplay}} ({{contact.ownerName}})
+  · <span class="credit">تطوير <a href="/madgenius" dir="ltr">Mad Genius</a></span> · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a>
+</footer>
+
+<script src="/translate.js" defer></script>
+</body>
+</html>

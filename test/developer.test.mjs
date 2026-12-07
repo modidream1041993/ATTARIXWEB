@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const PAGES = ['index.html', 'about.html', 'download.html', 'product.html', 'products.html', 'whats-new.html', 'ATTARIX-GUIDE.html', 'scripts/build-whats-new.mjs'];
+const PAGES = ['index.html', 'about.html', 'download.html', 'product.html', 'products.html', 'whats-new.html', 'site-build/guide.template.html', 'scripts/build-whats-new.mjs'];
 
 test('/developer is a temporary redirect to the developer\'s page', () => {
   const rules = read('_redirects').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
