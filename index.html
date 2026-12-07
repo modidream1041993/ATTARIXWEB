@@ -166,6 +166,29 @@
 .visits .why{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .visits .why .w p{margin:0;color:var(--ink);font-size:.98rem;line-height:1.7}
 .visits-note{margin-top:14px;color:var(--muted);font-size:.93rem;text-align:center}
+.visits-shot{margin:22px auto 0;max-width:900px}
+  /* لقطات الشاشة الصغيرة (زيارات، جوّه البرنامج) — نفس إطار لقطة البيع */
+  .app-shots{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:16px;margin-top:22px;align-items:start}
+  @media(max-width:900px){.app-shots{grid-template-columns:1fr}}
+  .app-shot{margin:0}
+  .app-shot .shot-frame img{height:auto}
+  .app-shot figcaption{color:var(--muted);font-size:.88rem;font-weight:700;margin-top:8px;text-align:center}
+
+  /* أندرويد — قريبًا */
+  .android-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+  @media(max-width:880px){.android-grid{grid-template-columns:1fr}}
+  .soon{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:.85rem;border-radius:999px;padding:3px 12px;vertical-align:middle;margin-inline-start:6px}
+  .android-list{list-style:none;display:grid;gap:12px}
+  .android-list li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .android-list .ic{width:38px;height:38px;border-radius:11px;background:var(--tint);color:var(--link);display:grid;place-items:center;flex-shrink:0}
+  .android-list .ic svg{width:21px;height:21px}
+  .android-list p{margin:0;line-height:1.7}
+  .android-pilot{margin-top:14px;color:var(--muted);font-weight:700}
+  .android-cta{margin-top:16px}
+  @media(max-width:420px){.android-cta .btn{width:100%}}
+  .phones{display:flex;gap:14px;justify-content:center}
+  .phone{margin:0;width:100%;max-width:250px;border:10px solid #10233a;border-radius:34px;overflow:hidden;background:#10233a;box-shadow:0 22px 50px rgba(11,85,144,.22)}
+  .phone img{display:block;width:100%;height:auto;border-radius:24px}
 
   /* الأسعار — النص كما اعتُمد */
   .offer{display:inline-block;background:var(--tint-accent);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:999px;padding:6px 16px;font-weight:800;font-size:.95rem}
@@ -257,6 +280,10 @@
     <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.8M6.3 6.3A17 17 0 0 0 2.5 12S6 19 12 19a9.6 9.6 0 0 0 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
   </defs>
 </svg>
@@ -444,7 +471,45 @@
       <div class="w rv"><span class="ic"><svg aria-hidden="true"><use href="#i-doc"/></svg></span><p>ورقة شغل تتطبع قبل الزيارة، وتقرير الزيارة بعدها بمكان لتوقيع الزبون والفني.</p></div>
       <div class="w rv"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><p>تنبيه لو الفني عنده زيارة تانية في نفس الوقت.</p></div>
     </div>
+    <figure class="visits-shot rv">
+      <div class="shot-frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <picture>
+          <source type="image/webp" srcset="images/app/visits-schedule-sm.webp 700w, images/app/visits-schedule.webp 1200w" sizes="(max-width: 940px) 100vw, 900px">
+          <img src="images/app/visits-schedule.webp" width="1200" height="750" loading="lazy" decoding="async" alt="جدول الزيارات في ATTARIX: صف لكل فني وزيارات اليوم بمواعيدها">
+        </picture>
+      </div>
+    </figure>
     <p class="visits-note rv">في النسخة دي الزيارات بتتسجّل على الجهاز الرئيسي بس.</p>
+  </div>
+</section>
+
+<!-- ===== أندرويد — قريبًا (نسخة تجريبية 3.2.2؛ كل سطر مطابق لما تفعله. لا رابط تحميل ولا ملف APK على الموقع) ===== -->
+<section id="android">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 dir="rtl">ATTARIX على الموبايل <span class="soon">قريبًا</span></h2>
+      <p>نسخة كاملة على موبايل أو تابلت أندرويد، شغالة على الجهاز نفسه من غير إنترنت.</p>
+    </div>
+    <div class="android-grid">
+      <div class="rv">
+        <ul class="android-list">
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-photo"/></svg></span><p>كاميرا الموبايل بتقرا الباركود في البيع والمشتريات والجرد.</p></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-scan"/></svg></span><p>امسح الصنف مرة واحدة واكتب الكمية في خانة — مش لازم تمسحه كذا مرة.</p></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><p>جرد بالكاميرا: كل مسحة بتتعدّ، والفرق قدامك.</p></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><p>شاشة مظبوطة على الموبايل: الأصناف والسعر والإجمالي في سطرين.</p></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-key"/></svg></span><p>تفعيل بكود، زي نسخة الكمبيوتر.</p></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-usb"/></svg></span><p>نسخة احتياطية في ملف تحتفظ بيه.</p></li>
+        </ul>
+        <p class="android-pilot">لسه في مرحلة تجربة مع عدد محدود من المحلات.</p>
+        <div class="android-cta">
+          <a class="btn btn-cta btn-lg btn-wa" id="androidWa" data-wa-msg="عايز أجرّب ATTARIX على الموبايل" href="https://wa.me/{{contact.whatsapp}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>عايز أجرّبه على محلي — واتساب</a>
+        </div>
+      </div>
+      <div class="phones rv">
+        <figure class="phone"><img src="images/android/activation.webp" width="720" height="1480" loading="lazy" decoding="async" alt="ATTARIX على أندرويد: شاشة التفعيل بكود الجهاز"></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -502,7 +567,7 @@
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <picture>
             <source type="image/webp" srcset="images/sale-screen-sm.webp 889w, images/sale-screen.webp 1423w" sizes="(max-width: 880px) 100vw, 700px">
-            <img src="images/sale-screen.jpg" width="889" height="695" loading="lazy" decoding="async" alt="شاشة البيع في ATTARIX: أصناف البقالة، والسلة فيها شاي وأرز ولبن وزيت، والإجمالي 316 جنيه">
+            <img src="images/sale-screen.jpg" width="889" height="626" loading="lazy" decoding="async" alt="شاشة البيع في ATTARIX: أصناف البقالة، والسلة فيها شاي وأرز وزيت وحليب، والإجمالي 253 جنيه">
           </picture>
         </div>
       </figure>
@@ -589,6 +654,25 @@
       <div><svg aria-hidden="true"><use href="#i-receipt"/></svg><p><b>إيصال حراري 80 أو 58 مم</b><span>وعليه باركود أو QR للفاتورة، وإيصال للمرتجع كمان.</span></p></div>
       <div><svg aria-hidden="true"><use href="#i-doc"/></svg><p><b>بيانات الفاتورة الإلكترونية</b><span>ملف Excel بحقول مصلحة الضرائب للمراجعة.</span></p></div>
       <div><svg aria-hidden="true"><use href="#i-cal"/></svg><p><b>زيارات الفنيين</b><span>موعد لكل زيارة وفني ليها، والقطع والأجرة بتتحاسب في فاتورة عادية.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-printer"/></svg><p><b>طباعة مباشرة</b><span>الإيصال يطلع على الطابعة الحرارية على طول من غير شاشة طباعة، والدرج يفتح والورق يتقص لوحده لو الطابعة بتدعم ده.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-tag"/></svg><p><b>ملصقات الأسعار</b><span>ملصقات حرارية <bdi dir="ltr">40×30</bdi> و<bdi dir="ltr">50×25</bdi> مم أو ورقة A4، والباركود مرسوم بدقة الطابعة.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-spark"/></svg><p><b>تجهيز المحل</b><span>أول ما تفتحه بيمشّيك خطوة بخطوة، ونموذج Excel جاهز تنزّل فيه أصنافك.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-eye-off"/></svg><p><b>الفواتير الملغاة</b><span>مستخبية من القائمة ومتعدّة، وتظهر بزرار «إظهار الملغاة».</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-moon"/></svg><p><b>الوضع الداكن</b><span>ألوان مريحة للعين بالليل في كل الشاشات.</span></p></div>
+    </div>
+    <div class="app-shots">
+      <figure class="app-shot rv">
+        <div class="shot-frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="images/app/dark-mode.webp" width="900" height="562" loading="lazy" decoding="async" alt="الرئيسية في ATTARIX بالوضع الداكن"></div>
+        <figcaption>الوضع الداكن</figcaption>
+      </figure>
+      <figure class="app-shot rv">
+        <div class="shot-frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="images/app/cancelled-invoices.webp" width="900" height="476" loading="lazy" decoding="async" alt="قائمة الفواتير: فاتورة ملغاة مخفية وزرار «إظهار الملغاة (1)»"></div>
+        <figcaption>الملغاة مستخبية وتظهر بزرار</figcaption>
+      </figure>
+      <figure class="app-shot rv">
+        <div class="shot-frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="images/app/price-labels.webp" width="600" height="638" loading="lazy" decoding="async" alt="طباعة ملصقات الأسعار: اختيار ملصق حراري 40×30 مم"></div>
+        <figcaption>ملصقات الأسعار</figcaption>
+      </figure>
     </div>
 <!-- LATEST:START -->
     <p class="latest-strip">آخر نسخة: <b>3.2.1</b> · إصدار 21 نوفمبر 2026 · <a href="whats-new.html">شوف الجديد</a></p>

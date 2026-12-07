@@ -91,6 +91,6 @@ test('changedPaths names the leaves that differ', () => {
   const b = good();
   b.plans.items[0].monthly = 599;
   b.faq.push({ q: 'س', a: 'ج' });
-  assert.deepEqual(changedPaths(a, b), ['plans.items[0].monthly', 'faq (5→6)']);
+  assert.deepEqual(changedPaths(a, b), ['plans.items[0].monthly', `faq (${a.faq.length}→${a.faq.length + 1})`]);
   assert.deepEqual(changedPaths(a, good()), []);
 });
